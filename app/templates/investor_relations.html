@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Investor Relations - {{ settings.brand_short }}{% endblock %}
+{% block content %}
+<section class="bg-brand-navy text-white py-16">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-xs text-blue-200 mb-2"><a href="/" class="hover:underline">Home</a> / Investor Relations</div>
+    <h1 class="text-3xl sm:text-5xl font-extrabold">Investor Relations</h1>
+  </div>
+</section>
+<section class="py-16 bg-white">
+  <div class="max-w-4xl mx-auto px-4 space-y-6">
+    <h2 class="text-2xl font-extrabold text-brand-navy">Sustainable Growth & Governance</h2>
+    <p class="text-slate-600 leading-relaxed">{{ settings.company_name }} is committed to transparent corporate governance, strong unit economics, and rapid expansion across India's residential, agricultural, and C&I solar markets.</p>
+    <div class="bg-brand-light rounded-2xl p-6 border border-slate-200">
+      <h3 class="font-bold text-brand-navy mb-2">Investor Enquiries</h3>
+      <p class="text-sm text-slate-600">For partnership and investor relations inquiries, please reach out to <a href="mailto:{{ settings.email }}" class="text-brand-blue font-bold underline">{{ settings.email }}</a>.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

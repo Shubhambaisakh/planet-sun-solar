@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --brand-blue: #0B49B8;
+  --brand-blue-dark: #072F7A;
+  --brand-navy: #051D4D;
+  --brand-azure: #1D72F2;
+  --surface-light: #F6F7F9;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #1E293B;
+  background-color: #FFFFFF;
+}
+
+.watermark-num {
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.25);
+  color: transparent;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.watermark-num-dark {
+  -webkit-text-stroke: 1.5px rgba(11, 73, 184, 0.18);
+  color: transparent;
+  font-weight: 800;
+  line-height: 1;
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.floating-calc-tab {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}

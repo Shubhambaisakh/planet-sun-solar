@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Solar Subsidy - PM Surya Ghar Yojana - {{ settings.brand_short }}{% endblock %}
+
+{% block content %}
+<section class="bg-brand-navy text-white py-16">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-xs text-blue-200 mb-2"><a href="/" class="hover:underline">Home</a> / Solar Subsidy</div>
+    <h1 class="text-3xl sm:text-5xl font-extrabold">PM Surya Ghar: Muft Bijli Yojana</h1>
+    <p class="text-blue-200 mt-2 max-w-2xl text-sm sm:text-base">Central Government Rooftop Solar Subsidy up to ₹78,000 for Indian households.</p>
+  </div>
+</section>
+
+<section class="py-16 bg-white">
+  <div class="max-w-5xl mx-auto px-4 space-y-12">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-blue-50 border border-blue-100 rounded-2xl p-6 text-center">
+        <div class="text-sm font-bold text-brand-blue uppercase">Up to 2 kW</div>
+        <div class="text-3xl font-extrabold text-brand-navy mt-2">₹30,000 / kW</div>
+        <p class="text-xs text-slate-600 mt-2">₹60,000 total subsidy for 2 kW system</p>
+      </div>
+      <div class="bg-blue-50 border border-blue-100 rounded-2xl p-6 text-center">
+        <div class="text-sm font-bold text-brand-blue uppercase">2 kW to 3 kW</div>
+        <div class="text-3xl font-extrabold text-brand-navy mt-2">+ ₹18,000 / kW</div>
+        <p class="text-xs text-slate-600 mt-2">Additional ₹18,000 for the 3rd kW</p>
+      </div>
+      <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 text-center">
+        <div class="text-sm font-bold text-emerald-700 uppercase">3 kW & Above</div>
+        <div class="text-3xl font-extrabold text-emerald-800 mt-2">₹78,000 Cap</div>
+        <p class="text-xs text-emerald-700 mt-2">Maximum residential subsidy cap</p>
+      </div>
+    </div>
+
+    <div class="bg-brand-light rounded-2xl p-6 sm:p-8 border border-slate-200">
+      <h2 class="text-2xl font-extrabold text-brand-navy mb-4">Recommended Capacity by Monthly Consumption</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-brand-blue text-white">
+              <th class="p-4 rounded-tl-xl">Monthly Electricity Consumption</th>
+              <th class="p-4">Recommended Solar Capacity</th>
+              <th class="p-4 rounded-tr-xl">Estimated Central Subsidy</th>
+            </tr>
+          </thead>
+          <tbody class="bg-white divide-y divide-slate-100">
+            <tr>
+              <td class="p-4 font-semibold">0 – 150 Units / month</td>
+              <td class="p-4">1 – 2 kW</td>
+              <td class="p-4 font-bold text-emerald-700">₹30,000 – ₹60,000</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-semibold">150 – 300 Units / month</td>
+              <td class="p-4">2 – 3 kW</td>
+              <td class="p-4 font-bold text-emerald-700">₹60,000 – ₹78,000</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-semibold">Above 300 Units / month</td>
+              <td class="p-4">Above 3 kW</td>
+              <td class="p-4 font-bold text-emerald-700">₹78,000 (Maximum Cap)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mt-6 flex flex-wrap gap-4 items-center justify-between">
+        <p class="text-xs text-slate-500">Group Housing Societies (GHS) / RWAs are eligible for ₹18,000/kW for common facilities up to 500 kW.</p>
+        <a href="https://pmsuryaghar.gov.in" target="_blank" rel="noopener" class="bg-brand-blue hover:bg-brand-dark text-white text-sm font-bold px-6 py-3 rounded-full transition">
+          Visit Official Portal ↗
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

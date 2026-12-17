@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ service.title }} - {{ settings.brand_short }}{% endblock %}
+
+{% block content %}
+<section class="bg-brand-navy text-white py-16">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-xs text-blue-200 mb-2"><a href="/" class="hover:underline">Home</a> / Solar Solutions / {{ service.title }}</div>
+    <h1 class="text-3xl sm:text-5xl font-extrabold">{{ service.title }}</h1>
+  </div>
+</section>
+
+<section class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-10">
+    <!-- Left Content -->
+    <div class="lg:col-span-8 space-y-6">
+      <img src="{{ service.image_url }}" alt="{{ service.title }}" class="w-full h-80 sm:h-96 object-cover rounded-2xl shadow-lg" />
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy">{{ service.title }} Overview</h2>
+      <p class="text-slate-600 leading-relaxed text-base">{{ service.full_content }}</p>
+
+      <div class="bg-brand-light rounded-2xl p-6 border border-slate-100">
+        <h3 class="text-lg font-extrabold text-brand-navy mb-4">Key Benefits & Highlights</h3>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {% for b in benefits_list %}
+          <li class="flex items-start gap-2.5 text-sm text-slate-700 font-medium">
+            <span class="text-emerald-500 font-bold">✔</span> {{ b }}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <!-- Right Sidebar -->
+    <aside class="lg:col-span-4 space-y-6">
+      <div class="bg-brand-light rounded-2xl p-6 border border-slate-100">
+        <h3 class="text-lg font-extrabold text-brand-navy mb-4">All Solar Solutions</h3>
+        <div class="space-y-2">
+          {% for svc in services %}
+          <a href="/service/{{ svc.slug }}/" class="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition {% if svc.slug == service.slug %}bg-brand-blue text-white shadow{% else %}bg-white text-slate-700 hover:bg-blue-50 hover:text-brand-blue{% endif %}">
+            <span>{{ svc.title }}</span>
+            <span>→</span>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="bg-brand-blue text-white rounded-2xl p-6 space-y-4">
+        <h3 class="text-lg font-extrabold">Need a Custom Quote?</h3>
+        <p class="text-sm text-blue-100">Speak with our {{ service.title }} specialist for site survey & pricing.</p>
+        <a href="/contact/" class="block text-center bg-white text-brand-navy font-bold py-3 rounded-xl hover:bg-blue-50 transition">
+          Contact Us Now ↗
+        </a>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,345 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- 1. Hero Banner -->
+<section class="relative bg-brand-navy text-white overflow-hidden">
+  <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1600&q=80" alt="Solar Array" class="absolute inset-0 w-full h-full object-cover opacity-30" />
+  <div class="absolute inset-0 bg-gradient-to-r from-brand-navy/95 via-brand-blue/85 to-brand-blue/70"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+    <!-- Left: Free Consultation Form -->
+    <div class="lg:col-span-5 bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
+      <div class="mb-5">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-blue bg-blue-50 px-3 py-1 rounded-full">Free Consultation</span>
+        <h3 class="text-2xl font-extrabold text-brand-navy mt-2">Get Your Solar Quote</h3>
+        <p class="text-sm text-slate-500 mt-1">Talk to our solar engineers for a custom savings estimate.</p>
+      </div>
+      <form data-lead-form class="space-y-4">
+        <input type="hidden" name="source" value="Hero Free Consultation" />
+        <input type="text" name="name" placeholder="Your Full Name *" required class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue" />
+        <input type="email" name="email" placeholder="Email Address *" required class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue" />
+        <input type="tel" name="phone" placeholder="Phone Number *" required class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue" />
+        <input type="text" name="city" placeholder="City / Location *" required class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue" />
+        <div data-form-status class="hidden"></div>
+        <button type="submit" class="w-full bg-brand-blue hover:bg-brand-dark text-white font-bold py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+          Submit Request <span>↗</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Right: Hero Copy -->
+    <div class="lg:col-span-7 space-y-6">
+      <span class="inline-block bg-white/15 border border-white/25 text-blue-100 text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full">
+        ☀ {{ settings.hero_badge }}
+      </span>
+      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
+        {{ settings.hero_title }}
+      </h1>
+      <p class="text-blue-100 text-base sm:text-lg max-w-2xl leading-relaxed">
+        {{ settings.hero_subtitle }}
+      </p>
+      <div class="flex flex-wrap gap-4 pt-2">
+        <a href="/about/" class="bg-brand-azure hover:bg-white hover:text-brand-navy text-white font-bold px-7 py-3.5 rounded-full shadow-lg transition inline-flex items-center gap-2">
+          About More <span>↗</span>
+        </a>
+        <a href="/contact/" class="bg-white/10 hover:bg-white hover:text-brand-navy border border-white/30 text-white font-bold px-7 py-3.5 rounded-full transition inline-flex items-center gap-2">
+          Contact Us <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Core Value Feature Cards -->
+<section class="max-w-7xl mx-auto px-4 -mt-8 relative z-10">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="bg-brand-blue text-white rounded-2xl p-7 shadow-xl relative overflow-hidden">
+      <span class="watermark-num text-6xl absolute right-4 top-3">01</span>
+      <div class="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center text-2xl mb-4">👷</div>
+      <h3 class="text-xl font-bold mb-2">Experts Staff</h3>
+      <p class="text-blue-100 text-sm leading-relaxed">Certified solar engineers and MNRE-trained installation technicians ensuring precision execution.</p>
+    </div>
+    <div class="bg-brand-dark text-white rounded-2xl p-7 shadow-xl relative overflow-hidden">
+      <span class="watermark-num text-6xl absolute right-4 top-3">02</span>
+      <div class="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center text-2xl mb-4">💰</div>
+      <h3 class="text-xl font-bold mb-2">Affordable Pricing</h3>
+      <p class="text-blue-100 text-sm leading-relaxed">Direct Tier-1 distribution pricing with full PM Surya Ghar & PM Kusum subsidy assistance.</p>
+    </div>
+    <div class="bg-brand-blue text-white rounded-2xl p-7 shadow-xl relative overflow-hidden">
+      <span class="watermark-num text-6xl absolute right-4 top-3">03</span>
+      <div class="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center text-2xl mb-4">🎧</div>
+      <h3 class="text-xl font-bold mb-2">24/7 Support</h3>
+      <p class="text-blue-100 text-sm leading-relaxed">Dedicated post-installation monitoring, maintenance, and rapid customer service across India.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. About Us -->
+<section class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+    <div class="relative flex items-center justify-center">
+      <div class="grid grid-cols-2 gap-4 items-center">
+        <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=600&q=80" alt="Solar Farm" class="rounded-3xl shadow-lg h-72 w-full object-cover" />
+        <img src="https://images.unsplash.com/photo-1558449028-b53a39d100fc?auto=format&fit=crop&w=600&q=80" alt="Rooftop Solar" class="rounded-3xl shadow-lg h-80 w-full object-cover mt-8" />
+      </div>
+      <div class="absolute bg-brand-blue text-white w-36 h-36 rounded-full border-4 border-white shadow-2xl flex flex-col items-center justify-center text-center p-3">
+        <span class="text-3xl font-extrabold">{{ settings.years_experience }}</span>
+        <span class="text-xs font-semibold leading-tight mt-1">Years Of Experience</span>
+      </div>
+    </div>
+
+    <div class="space-y-5">
+      <span class="inline-block bg-blue-50 text-brand-blue text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full">About Us</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy leading-tight">
+        Powering India's Future With Clean & Reliable Solar Energy
+      </h2>
+      <p class="text-slate-600 leading-relaxed">
+        {{ settings.company_name }} is a premier solar product distribution and EPC company headquartered in Bhopal, Madhya Pradesh. We bridge the gap between global Tier-1 solar manufacturers and Indian homes, farms, and industries.
+      </p>
+      <ul class="space-y-2.5 text-sm font-medium text-slate-700">
+        <li class="flex items-center gap-2.5"><span class="text-emerald-500 font-bold">✔</span> MNRE & ALMM Approved Solar Modules & Inverters</li>
+        <li class="flex items-center gap-2.5"><span class="text-emerald-500 font-bold">✔</span> End-to-End Net Metering & Subsidy Documentation</li>
+        <li class="flex items-center gap-2.5"><span class="text-emerald-500 font-bold">✔</span> Pan-India B2B Dealership & Distribution Network</li>
+      </ul>
+      <div class="pt-2">
+        <a href="/about/" class="inline-flex items-center gap-2 bg-brand-blue hover:bg-brand-dark text-white font-bold px-7 py-3.5 rounded-full shadow-md transition">
+          Know More <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Solutions Carousel / Grid -->
+<section class="py-20 bg-brand-blue text-white">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="inline-block bg-white/15 text-blue-100 text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full mb-3">Our Solutions</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold">Let's Check Our Solar Solutions</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      {% for svc in services %}
+      <div class="bg-white text-slate-800 rounded-2xl overflow-hidden shadow-xl flex flex-col justify-between group">
+        <div>
+          <div class="relative h-52 overflow-hidden">
+            <img src="{{ svc.image_url }}" alt="{{ svc.title }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <span class="absolute top-3 left-3 bg-brand-blue text-white font-extrabold text-xs px-3 py-1 rounded-full">{{ svc.number_badge }}</span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-extrabold text-brand-navy mb-2">{{ svc.title }}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">{{ svc.short_desc }}</p>
+          </div>
+        </div>
+        <div class="px-6 pb-6">
+          <a href="/service/{{ svc.slug }}/" class="inline-flex items-center gap-1.5 text-brand-blue font-bold text-sm hover:gap-2.5 transition-all">
+            Read More <span>↗</span>
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 5. Working Process -->
+<section class="py-20 bg-brand-light">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <span class="inline-block bg-blue-100 text-brand-blue text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full mb-3">Working Process</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy">Easy Steps For Solar And Renewable Energy</h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {% set steps = [
+        ("Step - 01", "Free Consultation & Site Analysis", "Our engineers assess your roof, energy bills, and shading to recommend the ideal system."),
+        ("Step - 02", "System Design & Proposal", "Custom 3D engineering layout, ROI projection, and transparent subsidy-adjusted pricing."),
+        ("Step - 03", "Approvals & Documentation", "We handle DISCOM feasibility, net-metering, and PM Surya Ghar / Kusum portal filings."),
+        ("Step - 04", "Installation & Commissioning", "Rapid, safe installation by certified technicians followed by grid synchronization.")
+      ] %}
+      {% for badge, title, desc in steps %}
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 relative">
+        <span class="inline-block bg-brand-blue text-white text-xs font-bold px-3 py-1 rounded-full mb-4">{{ badge }}</span>
+        <h3 class="text-lg font-extrabold text-brand-navy mb-2">{{ title }}</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">{{ desc }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 6. Stats Counter Bar -->
+<section class="py-14 bg-brand-blue text-white">
+  <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+    {% for st in stats %}
+    <div class="space-y-1">
+      <div class="text-4xl sm:text-5xl font-extrabold">{{ st.value }}</div>
+      <div class="text-blue-100 text-sm font-semibold uppercase tracking-wider">{{ st.label }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- 7. Request A Quote -->
+<section class="grid grid-cols-1 lg:grid-cols-2">
+  <div class="h-80 lg:h-auto">
+    <img src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=1000&q=80" alt="Solar Engineer" class="w-full h-full object-cover" />
+  </div>
+  <div class="bg-brand-light p-8 sm:p-14 lg:p-16 flex flex-col justify-center">
+    <span class="inline-block w-fit bg-blue-100 text-brand-blue text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full mb-3">Request A Quote</span>
+    <h2 class="text-3xl font-extrabold text-brand-navy mb-2">Ready To Switch To Solar?</h2>
+    <p class="text-slate-600 text-sm mb-6">Fill out the form below and receive a customized solar proposal within 24 hours.</p>
+
+    <form data-lead-form class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <input type="hidden" name="source" value="Homepage Request A Quote" />
+      <input type="text" name="name" placeholder="Your Name *" required class="bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue" />
+      <input type="email" name="email" placeholder="Your Email *" required class="bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue" />
+      <input type="tel" name="phone" placeholder="Phone Number *" required class="bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue" />
+      <input type="text" name="city" placeholder="City *" required class="bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue" />
+      <div data-form-status class="hidden sm:col-span-2"></div>
+      <button type="submit" class="sm:col-span-2 bg-brand-blue hover:bg-brand-dark text-white font-bold py-3.5 rounded-xl shadow-md transition">
+        Submit Quote Request ↗
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- 8. Full-Width CTA Banner -->
+<section class="py-16 bg-brand-blue text-white text-center">
+  <div class="max-w-4xl mx-auto px-4 space-y-5">
+    <h2 class="text-2xl sm:text-4xl font-extrabold">We Provide Sustainable & Reliable Energy Systems</h2>
+    <p class="text-blue-100 text-sm sm:text-base">Join 3,000+ happy homeowners, farmers, and businesses saving lakhs on electricity bills every year.</p>
+    <a href="/contact/" class="inline-flex items-center gap-2 bg-white text-brand-navy hover:bg-blue-50 font-bold px-8 py-3.5 rounded-full shadow-lg transition">
+      Contact Now <span>↗</span>
+    </a>
+  </div>
+</section>
+
+<!-- 9. Partner Brand Marquee -->
+<section class="py-14 bg-white border-b border-slate-100 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 mb-8 text-center">
+    <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Authorized Tier-1 Solar Partners</span>
+  </div>
+  <div class="overflow-hidden">
+    <div class="animate-marquee gap-10 items-center">
+      {% for p in partners %}
+      <div class="px-8 py-4 bg-brand-light rounded-xl border border-slate-200 font-extrabold text-brand-navy tracking-wider text-lg whitespace-nowrap">
+        {{ p.logo_text }}
+      </div>
+      {% endfor %}
+      {% for p in partners %}
+      <div class="px-8 py-4 bg-brand-light rounded-xl border border-slate-200 font-extrabold text-brand-navy tracking-wider text-lg whitespace-nowrap">
+        {{ p.logo_text }}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 10. Why Choose Us -->
+<section class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+    <div class="space-y-6">
+      <span class="inline-block bg-blue-50 text-brand-blue text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full">Why Choose Us</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy">Why Planet Sun India Is Your Best Solar Partner</h2>
+
+      <div class="space-y-5">
+        <div class="flex gap-4">
+          <div class="w-12 h-12 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center text-xl shrink-0">⚡</div>
+          <div>
+            <h4 class="font-bold text-brand-navy text-lg">Comprehensive Solar Solutions</h4>
+            <p class="text-sm text-slate-600">From residential rooftops and agricultural pumps to megawatt-scale industrial plants under one roof.</p>
+          </div>
+        </div>
+        <div class="flex gap-4">
+          <div class="w-12 h-12 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center text-xl shrink-0">🛡</div>
+          <div>
+            <h4 class="font-bold text-brand-navy text-lg">High-Quality Products</h4>
+            <p class="text-sm text-slate-600">100% genuine Tier-1 panels and inverters backed by 25-year performance warranties.</p>
+          </div>
+        </div>
+        <div class="flex gap-4">
+          <div class="w-12 h-12 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center text-xl shrink-0">🏆</div>
+          <div>
+            <h4 class="font-bold text-brand-navy text-lg">Expertise & Experience</h4>
+            <p class="text-sm text-slate-600">8+ years of proven EPC excellence with 10,000+ successful installations across India.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative">
+      <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=900&q=80" alt="Clean Energy" class="rounded-3xl shadow-2xl w-full h-96 object-cover" />
+      <div class="absolute -bottom-5 -left-5 bg-emerald-500 text-white px-6 py-4 rounded-2xl shadow-xl font-bold text-sm">
+        🌱 100% Clean & Sustainable Energy
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. Testimonials -->
+<section class="py-20 bg-brand-light">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+      <div>
+        <span class="inline-block bg-blue-100 text-brand-blue text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full mb-3">Testimonials</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy">What Our Clients Say About Us</h2>
+      </div>
+      <a href="/contact/" class="text-brand-blue font-bold text-sm hover:underline">Share Your Story ↗</a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {% for t in testimonials %}
+      <div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-100 flex flex-col justify-between">
+        <div>
+          <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+          <p class="text-slate-600 text-sm leading-relaxed italic">"{{ t.quote }}"</p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-100">
+          <div class="font-bold text-brand-navy">{{ t.name }}</div>
+          <div class="text-xs text-slate-500">{{ t.role }} • {{ t.city }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 12. Latest News & Blog -->
+<section class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+      <div>
+        <span class="inline-block bg-blue-50 text-brand-blue text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full mb-3">Our Blog</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy">Latest News & Solar Insights</h2>
+      </div>
+      <a href="/blogs/" class="text-brand-blue font-bold text-sm hover:underline">View All Articles ↗</a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+      {% for b in blogs %}
+      <article class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl transition flex flex-col justify-between">
+        <div>
+          <div class="relative h-52">
+            <img src="{{ b.image_url }}" alt="{{ b.title }}" class="w-full h-full object-cover" />
+            <span class="absolute bottom-3 left-3 bg-brand-blue text-white text-xs font-bold px-3 py-1 rounded-full">{{ b.published_date }}</span>
+          </div>
+          <div class="p-6">
+            <div class="text-xs text-slate-400 font-medium mb-2">By {{ b.author }}</div>
+            <h3 class="text-lg font-extrabold text-brand-navy mb-2 line-clamp-2">{{ b.title }}</h3>
+            <p class="text-sm text-slate-600 line-clamp-3">{{ b.excerpt }}</p>
+          </div>
+        </div>
+        <div class="px-6 pb-6">
+          <a href="/post/{{ b.slug }}/" class="inline-flex items-center gap-1.5 text-brand-blue font-bold text-sm hover:gap-2.5 transition-all">
+            Read More <span>↗</span>
+          </a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

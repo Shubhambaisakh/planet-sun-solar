@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Contact Us - {{ settings.brand_short }}{% endblock %}
+
+{% block content %}
+<section class="bg-brand-navy text-white py-16">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-xs text-blue-200 mb-2"><a href="/" class="hover:underline">Home</a> / Contact Us</div>
+    <h1 class="text-3xl sm:text-5xl font-extrabold">Get In Touch</h1>
+  </div>
+</section>
+
+<section class="py-16 bg-brand-light">
+  <div class="max-w-7xl mx-auto px-4 space-y-12">
+    <!-- 4 Info Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+        <div class="text-2xl mb-2">📍</div>
+        <h3 class="font-bold text-brand-navy mb-1">Office Address</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">{{ settings.address }}</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+        <div class="text-2xl mb-2">📞</div>
+        <h3 class="font-bold text-brand-navy mb-1">Call Us</h3>
+        <p class="text-xs text-slate-600">{{ settings.phone_1 }}<br>{{ settings.phone_2 }}</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+        <div class="text-2xl mb-2">✉</div>
+        <h3 class="font-bold text-brand-navy mb-1">Email Us</h3>
+        <p class="text-xs text-slate-600">{{ settings.email }}</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+        <div class="text-2xl mb-2">🕒</div>
+        <h3 class="font-bold text-brand-navy mb-1">Office Time</h3>
+        <p class="text-xs text-slate-600">{{ settings.office_hours }}</p>
+      </div>
+    </div>
+
+    <!-- Map & Form -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div class="rounded-2xl overflow-hidden shadow-md h-96 lg:h-auto bg-slate-200">
+        <iframe
+          title="Planet Sun India Location"
+          src="https://www.google.com/maps?q=Bhopal,Madhya+Pradesh,462026&output=embed"
+          class="w-full h-full border-0"
+          loading="lazy"
+        ></iframe>
+      </div>
+
+      <div class="bg-white rounded-2xl p-8 shadow-md border border-slate-100">
+        <h2 class="text-2xl font-extrabold text-brand-navy mb-2">Send Us A Message</h2>
+        <p class="text-sm text-slate-500 mb-6">Have a question about solar installation, subsidy, or dealership? Write to us.</p>
+        <form data-lead-form class="space-y-4">
+          <input type="hidden" name="source" value="Contact Page" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input type="text" name="name" placeholder="Your Name *" required class="border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue" />
+            <input type="email" name="email" placeholder="Your Email *" required class="border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input type="tel" name="phone" placeholder="Phone Number *" required class="border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue" />
+            <input type="text" name="subject" placeholder="Your Subject *" required class="border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue" />
+          </div>
+          <textarea name="message" rows="4" placeholder="Write Your Message *" required class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue"></textarea>
+          <div data-form-status class="hidden"></div>
+          <button type="submit" class="w-full bg-brand-blue hover:bg-brand-dark text-white font-bold py-3.5 rounded-xl shadow transition">
+            Send Message ↗
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} - {{ settings.brand_short }}{% endblock %}
+
+{% block content %}
+<section class="bg-brand-navy text-white py-14">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-xs text-blue-200 mb-2"><a href="/" class="hover:underline">Home</a> / <a href="/blogs/" class="hover:underline">Blogs</a> / Article</div>
+    <h1 class="text-2xl sm:text-4xl font-extrabold max-w-4xl">{{ post.title }}</h1>
+    <div class="text-xs text-blue-200 mt-3">By {{ post.author }} • {{ post.published_date }} • {{ post.category }}</div>
+  </div>
+</section>
+
+<section class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-10">
+    <article class="lg:col-span-8 space-y-6">
+      <img src="{{ post.image_url }}" alt="{{ post.title }}" class="w-full h-80 sm:h-96 object-cover rounded-2xl shadow" />
+      <div class="prose max-w-none text-slate-700 leading-relaxed whitespace-pre-line text-base">
+        {{ post.content }}
+      </div>
+    </article>
+
+    <aside class="lg:col-span-4 space-y-6">
+      <div class="bg-brand-light rounded-2xl p-6 border border-slate-100">
+        <h3 class="text-lg font-extrabold text-brand-navy mb-4">Recent Posts</h3>
+        <div class="space-y-4">
+          {% for r in recent_posts %}
+          <a href="/post/{{ r.slug }}/" class="block group">
+            <div class="text-xs text-brand-blue font-semibold">{{ r.published_date }}</div>
+            <div class="text-sm font-bold text-brand-navy group-hover:text-brand-blue transition">{{ r.title }}</div>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="bg-brand-light rounded-2xl p-6 border border-slate-100">
+        <h3 class="text-lg font-extrabold text-brand-navy mb-4">Solar Solutions</h3>
+        <ul class="space-y-2 text-sm">
+          {% for svc in services %}
+          <li><a href="/service/{{ svc.slug }}/" class="text-slate-700 hover:text-brand-blue font-medium">› {{ svc.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

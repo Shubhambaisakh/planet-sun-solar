@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Careers - {{ settings.brand_short }}{% endblock %}
+{% block content %}
+<section class="bg-brand-navy text-white py-16">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-xs text-blue-200 mb-2"><a href="/" class="hover:underline">Home</a> / Careers</div>
+    <h1 class="text-3xl sm:text-5xl font-extrabold">Careers at {{ settings.brand_short }}</h1>
+  </div>
+</section>
+<section class="py-16 bg-white">
+  <div class="max-w-4xl mx-auto px-4 space-y-6">
+    <h2 class="text-2xl font-extrabold text-brand-navy">Build Your Career in Clean Energy</h2>
+    <p class="text-slate-600 leading-relaxed">We are always looking for passionate solar engineers, sales executives, project managers, and field technicians to join our growing team in Madhya Pradesh and across India.</p>
+    <div class="bg-brand-light rounded-2xl p-6 border border-slate-200">
+      <h3 class="font-bold text-brand-navy mb-2">How to Apply</h3>
+      <p class="text-sm text-slate-600">Send your updated resume to <a href="mailto:{{ settings.email }}" class="text-brand-blue font-bold underline">{{ settings.email }}</a> or call us at {{ settings.phone_1 }}.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

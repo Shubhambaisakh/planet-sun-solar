@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block title %}Admin CMS Dashboard - {{ settings.brand_short }}{% endblock %}
+
+{% block content %}
+<section class="bg-brand-navy text-white py-10">
+  <div class="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold">Admin CMS & Lead Manager</h1>
+      <p class="text-xs text-blue-200 mt-1">Manage dynamic website content, settings, and customer leads.</p>
+    </div>
+    <a href="/admin/leads/export" class="bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold px-5 py-2.5 rounded-full shadow transition">
+      ⬇ Export Leads (CSV)
+    </a>
+  </div>
+</section>
+
+<section class="py-10 bg-brand-light">
+  <div class="max-w-7xl mx-auto px-4 space-y-10">
+
+    <!-- Leads Table -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+      <h2 class="text-xl font-extrabold text-brand-navy mb-4">Customer Leads ({{ leads | length }})</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="bg-slate-100 text-slate-700">
+              <th class="p-3">ID</th>
+              <th class="p-3">Source</th>
+              <th class="p-3">Name</th>
+              <th class="p-3">Phone</th>
+              <th class="p-3">Email</th>
+              <th class="p-3">City</th>
+              <th class="p-3">Details</th>
+              <th class="p-3">Date</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            {% for l in leads %}
+            <tr class="hover:bg-slate-50">
+              <td class="p-3 font-bold">#{{ l.id }}</td>
+              <td class="p-3"><span class="bg-blue-50 text-brand-blue font-bold px-2.5 py-1 rounded-full">{{ l.source }}</span></td>
+              <td class="p-3 font-semibold">{{ l.name }}</td>
+              <td class="p-3">{{ l.phone }}</td>
+              <td class="p-3">{{ l.email }}</td>
+              <td class="p-3">{{ l.city }}</td>
+              <td class="p-3 max-w-xs truncate">{{ l.message or l.extra_data or l.subject }}</td>
+              <td class="p-3 text-slate-400">{{ l.created_at }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="8" class="p-6 text-center text-slate-400">No leads submitted yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <!-- Site Settings -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <h2 class="text-lg font-extrabold text-brand-navy mb-4">Site Settings</h2>
+        <form action="/admin/settings" method="post" class="space-y-3 text-sm">
+          <div>
+            <label class="block text-xs font-bold text-slate-500 mb-1">Primary Phone</label>
+            <input type="text" name="phone_1" value="{{ settings.phone_1 }}" class="w-full border border-slate-200 rounded-xl px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-500 mb-1">Secondary Phone</label>
+            <input type="text" name="phone_2" value="{{ settings.phone_2 }}" class="w-full border border-slate-200 rounded-xl px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-500 mb-1">Email</label>
+            <input type="email" name="email" value="{{ settings.email }}" class="w-full border border-slate-200 rounded-xl px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-500 mb-1">Office Address</label>
+            <input type="text" name="address" value="{{ settings.address }}" class="w-full border border-slate-200 rounded-xl px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-500 mb-1">Years of Experience</label>
+            <input type="text" name="years_experience" value="{{ settings.years_experience }}" class="w-full border border-slate-200 rounded-xl px-3 py-2" />
+          </div>
+          <button type="submit" class="bg-brand-blue hover:bg-brand-dark text-white font-bold px-5 py-2.5 rounded-xl transition">Save Settings</button>
+        </form>
+      </div>
+
+      <!-- Add Testimonial -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <h2 class="text-lg font-extrabold text-brand-navy mb-4">Add Client Testimonial</h2>
+        <form action="/admin/testimonials/add" method="post" class="space-y-3 text-sm">
+          <input type="text" name="name" placeholder="Client Name *" required class="w-full border border-slate-200 rounded-xl px-3 py-2" />
+          <input type="text" name="role" placeholder="Role (e.g. Homeowner, Factory Owner) *" required class="w-full border border-slate-200 rounded-xl px-3 py-2" />
+          <input type="text" name="city" placeholder="City *" required class="w-full border border-slate-200 rounded-xl px-3 py-2" />
+          <textarea name="quote" rows="3" placeholder="Client Quote *" required class="w-full border border-slate-200 rounded-xl px-3 py-2"></textarea>
+          <button type="submit" class="bg-brand-blue hover:bg-brand-dark text-white font-bold px-5 py-2.5 rounded-xl transition">Add Testimonial</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Blog Manager -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-6">
+      <h2 class="text-lg font-extrabold text-brand-navy">Publish New Blog Post</h2>
+      <form action="/admin/blogs/add" method="post" class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+        <input type="text" name="title" placeholder="Article Title *" required class="border border-slate-200 rounded-xl px-3 py-2" />
+        <input type="text" name="slug" placeholder="URL Slug (e.g. solar-tips-2026) *" required class="border border-slate-200 rounded-xl px-3 py-2" />
+        <input type="text" name="category" placeholder="Category (e.g. Government Schemes) *" required class="border border-slate-200 rounded-xl px-3 py-2" />
+        <input type="text" name="published_date" placeholder="Display Date (e.g. 17 Dec) *" required class="border border-slate-200 rounded-xl px-3 py-2" />
+        <input type="text" name="excerpt" placeholder="Short Excerpt *" required class="sm:col-span-2 border border-slate-200 rounded-xl px-3 py-2" />
+        <textarea name="content" rows="4" placeholder="Full Article Content *" required class="sm:col-span-2 border border-slate-200 rounded-xl px-3 py-2"></textarea>
+        <button type="submit" class="sm:col-span-2 w-fit bg-brand-blue hover:bg-brand-dark text-white font-bold px-6 py-2.5 rounded-xl transition">Publish Article</button>
+      </form>
+
+      <div class="pt-4 border-t border-slate-100">
+        <h3 class="font-bold text-sm text-slate-600 mb-3">Existing Articles ({{ blogs | length }})</h3>
+        <div class="space-y-2">
+          {% for b in blogs %}
+          <div class="flex items-center justify-between bg-brand-light px-4 py-2.5 rounded-xl text-sm">
+            <div>
+              <span class="font-bold text-brand-navy">{{ b.title }}</span>
+              <span class="text-xs text-slate-500 ml-2">({{ b.category }})</span>
+            </div>
+            <form action="/admin/blogs/delete/{{ b.id }}" method="post">
+              <button type="submit" class="text-xs text-red-600 hover:underline font-bold">Delete</button>
+            </form>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endblock %}
