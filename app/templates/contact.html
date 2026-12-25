@@ -71,8 +71,9 @@
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
       <div class="rounded-2xl overflow-hidden shadow-md h-96 lg:h-auto bg-slate-200">
         <iframe
+          id="branchMapFrame"
           title="Planet Sun India Location"
-          src="https://www.google.com/maps?q=Bhopal,Madhya+Pradesh,462026&output=embed"
+          src="https://www.google.com/maps?q=Pawan+Nagar+Musakheri+Indore+MP+452001&output=embed"
           class="w-full h-full border-0"
           loading="lazy"
         ></iframe>
@@ -148,6 +149,10 @@ function selectBranch(city) {
   document.getElementById('branchTitle').textContent = b.title;
   document.getElementById('branchAddress').textContent = b.address;
   document.getElementById('branchMapLink').href = `https://www.google.com/maps/search/?api=1&query=${b.mapQuery}`;
+  const mapFrame = document.getElementById('branchMapFrame');
+  if (mapFrame) {
+    mapFrame.src = `https://www.google.com/maps?q=${b.mapQuery}&output=embed`;
+  }
 
   document.querySelectorAll('.branch-btn').forEach(btn => {
     btn.className = 'branch-btn px-5 py-2.5 rounded-full text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-blue-50';
