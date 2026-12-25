@@ -51,8 +51,11 @@
   </div>
 </section>
 
-<!-- 2. Core Value Feature Cards -->
-<section class="max-w-7xl mx-auto px-4 -mt-8 relative z-10">
+<!-- 2. Solar Savings Calculator -->
+{% include "components/savings_calculator.html" %}
+
+<!-- 3. Core Value Feature Cards -->
+<section class="max-w-7xl mx-auto px-4 py-16">
   <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
     <div class="bg-brand-blue text-white rounded-2xl p-7 shadow-xl relative overflow-hidden">
       <span class="watermark-num text-6xl absolute right-4 top-3">01</span>
@@ -75,7 +78,7 @@
   </div>
 </section>
 
-<!-- 3. About Us -->
+<!-- 5. About Us -->
 <section class="py-20 bg-white">
   <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
     <div class="relative flex items-center justify-center">
@@ -111,39 +114,56 @@
   </div>
 </section>
 
-<!-- 4. Solutions Carousel / Grid -->
-<section class="py-20 bg-brand-blue text-white">
+<!-- 6. Solutions Showcase (Bento Photo Grid) -->
+<section class="py-20 bg-gradient-to-b from-brand-navy via-[#09245E] to-brand-navy text-white">
   <div class="max-w-7xl mx-auto px-4">
     <div class="text-center max-w-2xl mx-auto mb-12">
-      <span class="inline-block bg-white/15 text-blue-100 text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full mb-3">Our Solutions</span>
+      <span class="inline-block bg-white/10 border border-white/20 text-blue-200 text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full mb-3">Our Solutions</span>
       <h2 class="text-3xl sm:text-4xl font-extrabold">Let's Check Our Solar Solutions</h2>
+      <p class="text-blue-200 text-sm mt-2">Explore our end-to-end solar distribution and EPC solutions tailored for homes, farms, and industries.</p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {% for svc in services %}
-      <div class="bg-white text-slate-800 rounded-2xl overflow-hidden shadow-xl flex flex-col justify-between group">
-        <div>
-          <div class="relative h-52 overflow-hidden">
-            <img src="{{ svc.image_url }}" alt="{{ svc.title }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <span class="absolute top-3 left-3 bg-brand-blue text-white font-extrabold text-xs px-3 py-1 rounded-full">{{ svc.number_badge }}</span>
-          </div>
-          <div class="p-6">
-            <h3 class="text-xl font-extrabold text-brand-navy mb-2">{{ svc.title }}</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">{{ svc.short_desc }}</p>
+      <a href="/service/{{ svc.slug }}/" class="group relative h-72 rounded-3xl overflow-hidden border border-white/15 shadow-2xl block">
+        <img src="{{ svc.image_url }}" alt="{{ svc.title }}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-700" />
+        <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/95 via-brand-navy/40 to-transparent group-hover:via-brand-navy/60 transition duration-300"></div>
+
+        <!-- Top Badge -->
+        <div class="absolute top-4 left-4 flex items-center gap-2">
+          <span class="bg-brand-azure/90 backdrop-blur-md text-white font-extrabold text-xs px-3 py-1 rounded-full border border-white/20">{{ svc.number_badge }}</span>
+        </div>
+
+        <!-- Bottom Glass Info -->
+        <div class="absolute inset-x-0 bottom-0 p-6">
+          <h3 class="text-xl font-extrabold text-white group-hover:text-amber-300 transition">{{ svc.title }}</h3>
+          <p class="text-xs text-blue-100/90 mt-1.5 line-clamp-2 leading-relaxed">{{ svc.short_desc }}</p>
+          <div class="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 border border-amber-300/40 bg-amber-400/10 backdrop-blur-sm px-3.5 py-1.5 rounded-full group-hover:bg-amber-400 group-hover:text-brand-navy transition">
+            Explore Solution <span>↗</span>
           </div>
         </div>
-        <div class="px-6 pb-6">
-          <a href="/service/{{ svc.slug }}/" class="inline-flex items-center gap-1.5 text-brand-blue font-bold text-sm hover:gap-2.5 transition-all">
-            Read More <span>↗</span>
-          </a>
-        </div>
-      </div>
+      </a>
       {% endfor %}
+
+      <!-- 6th Symmetrical CTA Card -->
+      <a href="/solar-calculator/" class="group relative h-72 rounded-3xl overflow-hidden border border-amber-400/30 bg-gradient-to-br from-brand-blue/90 to-brand-navy p-7 flex flex-col justify-between shadow-2xl hover:border-amber-300 transition">
+        <div class="flex items-center justify-between">
+          <span class="bg-amber-400/20 text-amber-300 border border-amber-300/30 text-xs font-bold px-3.5 py-1 rounded-full">☀ FREE ESTIMATE</span>
+          <span class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-lg group-hover:bg-amber-400 group-hover:text-brand-navy transition">↗</span>
+        </div>
+        <div>
+          <h3 class="text-2xl font-extrabold text-white">Not Sure Which System Fits?</h3>
+          <p class="text-sm text-blue-100 mt-2">Use our Solar Calculator to get exact kW sizing, panel count & PM Surya Ghar subsidy in 10 seconds.</p>
+          <div class="mt-4 inline-flex items-center gap-2 bg-amber-400 text-brand-navy font-extrabold text-xs px-4 py-2 rounded-full">
+            Calculate Your Savings ↗
+          </div>
+        </div>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- 5. Working Process -->
+<!-- 7. Working Process -->
 <section class="py-20 bg-brand-light">
   <div class="max-w-7xl mx-auto px-4">
     <div class="text-center max-w-2xl mx-auto mb-14">
@@ -169,7 +189,7 @@
   </div>
 </section>
 
-<!-- 6. Stats Counter Bar -->
+<!-- 8. Stats Counter Bar -->
 <section class="py-14 bg-brand-blue text-white">
   <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
     {% for st in stats %}
@@ -181,7 +201,7 @@
   </div>
 </section>
 
-<!-- 7. Request A Quote -->
+<!-- 9. Request A Quote -->
 <section class="grid grid-cols-1 lg:grid-cols-2">
   <div class="h-80 lg:h-auto">
     <img src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=1000&q=80" alt="Solar Engineer" class="w-full h-full object-cover" />
@@ -205,7 +225,7 @@
   </div>
 </section>
 
-<!-- 8. Full-Width CTA Banner -->
+<!-- 10. Full-Width CTA Banner -->
 <section class="py-16 bg-brand-blue text-white text-center">
   <div class="max-w-4xl mx-auto px-4 space-y-5">
     <h2 class="text-2xl sm:text-4xl font-extrabold">We Provide Sustainable & Reliable Energy Systems</h2>
@@ -216,7 +236,7 @@
   </div>
 </section>
 
-<!-- 9. Partner Brand Marquee -->
+<!-- 11. Partner Brand Marquee -->
 <section class="py-14 bg-white border-b border-slate-100 overflow-hidden">
   <div class="max-w-7xl mx-auto px-4 mb-8 text-center">
     <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Authorized Tier-1 Solar Partners</span>
@@ -237,7 +257,7 @@
   </div>
 </section>
 
-<!-- 10. Why Choose Us -->
+<!-- 12. Why Choose Us -->
 <section class="py-20 bg-white">
   <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
     <div class="space-y-6">
@@ -278,7 +298,7 @@
   </div>
 </section>
 
-<!-- 11. Testimonials -->
+<!-- 13. Testimonials -->
 <section class="py-20 bg-brand-light">
   <div class="max-w-7xl mx-auto px-4">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
@@ -306,7 +326,7 @@
   </div>
 </section>
 
-<!-- 12. Latest News & Blog -->
+<!-- 14. Latest News & Blog -->
 <section class="py-20 bg-white">
   <div class="max-w-7xl mx-auto px-4">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
