@@ -157,8 +157,13 @@ document.addEventListener('DOMContentLoaded', () => {
           obs.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.3 });
+    }, { threshold: 0.1 });
 
-    counters.forEach((c) => observer.observe(c));
+    counters.forEach((c) => {
+      const raw = c.getAttribute('data-counter-target') || '';
+      const match = raw.match(/^(\d+)(.*)$/);
+      if (match) c.textContent = '0' + (match[2] || '');
+      observer.observe(c);
+    });
   }
 });
