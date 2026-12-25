@@ -16,6 +16,73 @@ function closeDrawer() {
   document.getElementById('drawerBackdrop')?.classList.add('hidden');
 }
 
+// ========== HERO SLIDER FUNCTIONALITY ==========
+let heroCurrentSlide = 0;
+let heroSliderContainer = null;
+let heroSlides = [];
+let heroDots = [];
+let heroAutoplayInterval = null;
+
+function heroSliderInit() {
+  heroSliderContainer = document.querySelector('.hero-slider');
+  heroSlides = document.querySelectorAll('.hero-slide');
+  heroDots = document.querySelectorAll('.hero-dot');
+  
+  if (!heroSliderContainer || heroSlides.length === 0) return;
+  
+  // Start autoplay
+  heroStartAutoplay();
+  
+  // Pause autoplay on hover
+  const sliderSection = document.querySelector('.hero-slider-section');
+  if (sliderSection) {
+    sliderSection.addEventListener('mouseenter', heroStopAutoplay);
+    sliderSection.addEventListener('mouseleave', heroStartAutoplay);
+  }
+}
+
+function heroSliderGoTo(index) {
+  if (index < 0) index = heroSlides.length - 1;
+  if (index >= heroSlides.length) index = 0;
+  
+  // Update transform to slide horizontally
+  const translateX = -(index * 100);
+  heroSliderContainer.style.transform = `translateX(${translateX}%)`;
+  
+  // Update dots
+  heroDots.forEach(dot => dot.classList.remove('active'));
+  heroDots[index].classList.add('active');
+  
+  heroCurrentSlide = index;
+}
+
+function heroSliderNext() {
+  heroSliderGoTo(heroCurrentSlide + 1);
+}
+
+function heroSliderPrev() {
+  heroSliderGoTo(heroCurrentSlide - 1);
+}
+
+function heroStartAutoplay() {
+  heroStopAutoplay(); // Clear any existing interval
+  heroAutoplayInterval = setInterval(() => {
+    heroSliderNext();
+  }, 3000); // Change slide every 3 seconds
+}
+
+function heroStopAutoplay() {
+  if (heroAutoplayInterval) {
+    clearInterval(heroAutoplayInterval);
+    heroAutoplayInterval = null;
+  }
+}
+
+// Initialize slider when DOM is ready
+document.addEventListener('DOMContentLoaded', () => {
+  heroSliderInit();
+});
+
 // Generic AJAX Lead Form Handler
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('form[data-lead-form]').forEach((form) => {
@@ -56,4 +123,42 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  // Fast Count-Up Animation for Stats Counter
+  const counters = document.querySelectorAll('[data-counter-target]');
+  if (counters.length > 0) {
+    const animateCounter = (el) => {
+      const raw = el.getAttribute('data-counter-target') || '';
+      const match = raw.match(/^(\d+)(.*)$/);
+      if (!match) return;
+      const target = parseInt(match[1], 10);
+      const suffix = match[2] || '';
+      const duration = 850; // fast 0.85s count-up
+      const startTime = performance.now();
+
+      const step = (now) => {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
+        const current = Math.floor(eased * target);
+        el.textContent = current + suffix;
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          el.textContent = target + suffix;
+        }
+      };
+      requestAnimationFrame(step);
+    };
+
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+
+    counters.forEach((c) => observer.observe(c));
+  }
 });

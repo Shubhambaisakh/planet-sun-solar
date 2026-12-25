@@ -197,7 +197,7 @@
   <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
     {% for st in stats %}
     <div class="space-y-1">
-      <div class="text-4xl sm:text-5xl font-extrabold">{{ st.value }}</div>
+      <div class="text-4xl sm:text-5xl font-extrabold" data-counter-target="{{ st.value }}">{{ st.value }}</div>
       <div class="text-blue-100 text-sm font-semibold uppercase tracking-wider">{{ st.label }}</div>
     </div>
     {% endfor %}
