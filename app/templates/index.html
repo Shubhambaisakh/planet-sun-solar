@@ -125,7 +125,7 @@
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {% for svc in services %}
-      <a href="/service/{{ svc.slug }}/" class="group relative h-72 rounded-3xl overflow-hidden border border-blue-400/30 shadow-[0_0_25px_rgba(29,114,242,0.3)] hover:shadow-[0_0_40px_rgba(251,191,36,0.45)] hover:border-amber-400/60 transition-all duration-500 block">
+      <a href="/service/{{ svc.slug }}/" class="group relative h-72 rounded-3xl overflow-hidden border border-blue-400/30 shadow-[0_0_25px_rgba(29,114,242,0.3)] hover:shadow-[0_0_45px_rgba(251,191,36,0.55)] hover:border-amber-400/70 hover:-translate-y-2 hover:scale-[1.03] hover:z-20 transition-all duration-300 block">
         <img src="{{ svc.image_url }}" alt="{{ svc.title }}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-700" />
         <div class="absolute inset-0 bg-brand-navy/80 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-all duration-300"></div>
 
@@ -145,17 +145,20 @@
       </a>
       {% endfor %}
 
-      <!-- 6th Symmetrical CTA Card -->
-      <a href="/solar-calculator/" class="group relative h-72 rounded-3xl overflow-hidden border border-amber-400/30 bg-gradient-to-br from-brand-blue/90 to-brand-navy p-7 flex flex-col justify-between shadow-2xl hover:border-amber-300 transition">
-        <div class="flex items-center justify-between">
-          <span class="bg-amber-400/20 text-amber-300 border border-amber-300/30 text-xs font-bold px-3.5 py-1 rounded-full">☀ FREE ESTIMATE</span>
-          <span class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-lg group-hover:bg-amber-400 group-hover:text-brand-navy transition">↗</span>
+      <!-- 6th Symmetrical Photo Card -->
+      <a href="/solar-calculator/" class="group relative h-72 rounded-3xl overflow-hidden border border-amber-400/40 shadow-[0_0_25px_rgba(29,114,242,0.3)] hover:shadow-[0_0_45px_rgba(251,191,36,0.55)] hover:border-amber-400/80 hover:-translate-y-2 hover:scale-[1.03] hover:z-20 transition-all duration-300 block">
+        <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80" alt="Solar Calculator" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-700" />
+        <div class="absolute inset-0 bg-brand-navy/80 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-all duration-300"></div>
+
+        <div class="absolute top-4 left-4 z-10">
+          <span class="bg-amber-400/90 backdrop-blur-md text-brand-navy font-extrabold text-xs px-3 py-1 rounded-full">☀ FREE ESTIMATE</span>
         </div>
-        <div>
-          <h3 class="text-2xl font-extrabold text-white">Not Sure Which System Fits?</h3>
-          <p class="text-sm text-blue-100 mt-2">Use our Solar Calculator to get exact kW sizing, panel count & PM Surya Ghar subsidy in 10 seconds.</p>
-          <div class="mt-4 inline-flex items-center gap-2 bg-amber-400 text-brand-navy font-extrabold text-xs px-4 py-2 rounded-full">
-            Calculate Your Savings ↗
+
+        <div class="absolute inset-0 p-6 flex flex-col justify-end opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 z-10">
+          <h3 class="text-xl font-extrabold text-amber-300">Not Sure Which System Fits?</h3>
+          <p class="text-xs text-blue-100/95 mt-1.5 leading-relaxed">Use our Solar Calculator to get exact kW sizing, panel count & PM Surya Ghar subsidy in 10 seconds.</p>
+          <div class="mt-3 inline-flex w-fit items-center gap-1.5 text-xs font-bold text-brand-navy bg-amber-400 px-4 py-1.5 rounded-full shadow">
+            Calculate Your Savings <span>↗</span>
           </div>
         </div>
       </a>
