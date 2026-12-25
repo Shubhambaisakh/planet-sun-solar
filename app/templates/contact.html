@@ -35,6 +35,38 @@
       </div>
     </div>
 
+    <!-- Interactive Branch / City Selector -->
+    <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-md border border-slate-100">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-5 border-b border-slate-100">
+        <div>
+          <span class="inline-block bg-blue-50 text-brand-blue text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-2">Our Branches & Warehouses</span>
+          <h2 class="text-2xl font-extrabold text-brand-navy">Select Your City / Branch</h2>
+          <p class="text-sm text-slate-500 mt-1">Choose a location to view warehouse address and direct branch contacts.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="selectBranch('indore')" id="btn-indore" class="branch-btn px-5 py-2.5 rounded-full text-sm font-bold transition bg-brand-blue text-white shadow">Indore</button>
+          <button type="button" onclick="selectBranch('bhopal')" id="btn-bhopal" class="branch-btn px-5 py-2.5 rounded-full text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-blue-50">Bhopal</button>
+          <button type="button" onclick="selectBranch('jabalpur')" id="btn-jabalpur" class="branch-btn px-5 py-2.5 rounded-full text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-blue-50">Jabalpur</button>
+        </div>
+      </div>
+
+      <div id="branchDetails" class="space-y-6">
+        <div class="bg-brand-light rounded-xl p-5 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div id="branchTitle" class="text-lg font-extrabold text-brand-navy">Indore Warehouse</div>
+            <p id="branchAddress" class="text-sm text-slate-600 mt-1">Godown No. 02, Survey No. 248, 256 and 257, Pawan Nagar, Musakheri, Indore, MP, 452001</p>
+          </div>
+          <a id="branchMapLink" href="https://www.google.com/maps/search/?api=1&query=Pawan+Nagar+Musakheri+Indore+MP+452001" target="_blank" rel="noopener" class="shrink-0 bg-white border border-slate-200 hover:border-brand-blue text-brand-blue font-bold text-xs px-4 py-2.5 rounded-xl transition">
+            Open in Google Maps ↗
+          </a>
+        </div>
+
+        <div id="branchContacts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
     <!-- Map & Form -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
       <div class="rounded-2xl overflow-hidden shadow-md h-96 lg:h-auto bg-slate-200">
@@ -69,4 +101,76 @@
     </div>
   </div>
 </section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const BRANCHES = {
+  indore: {
+    title: "Indore Warehouse",
+    address: "Godown No. 02, Survey No. 248, 256 and 257, Pawan Nagar, Musakheri, Indore, MP, 452001",
+    mapQuery: "Pawan+Nagar+Musakheri+Indore+MP+452001",
+    contacts: [
+      { name: "Bhanu Yadav", role: "CEO", phone: "9109444443" },
+      { name: "Usha Singh Gautam", role: "Branch Manager", phone: "9893310834" },
+      { name: "Arpit Purohit", role: "BDE", phone: "9893307283" },
+      { name: "Aishwarya Vishwakarma", role: "Telesales Executive", phone: "9893173536" }
+    ]
+  },
+  bhopal: {
+    title: "Bhopal Warehouse",
+    address: "Plot No. 65, Near D-Mart, Narmadapuram Road, Vidya Nagar, Bhopal, MP, 462026",
+    mapQuery: "Plot+65+Vidya+Nagar+Narmadapuram+Road+Bhopal+MP+462026",
+    contacts: [
+      { name: "Shirish Pandey", role: "Director", phone: "9711110458" },
+      { name: "Akash Singh Chauhan", role: "Branch Manager", phone: "9893307067" },
+      { name: "Simran Kevat", role: "Telesales Executive", phone: "9893165648" },
+      { name: "Harshita Prajapati", role: "Telesales Executive", phone: "9243713089" }
+    ]
+  },
+  jabalpur: {
+    title: "Jabalpur Warehouse",
+    address: "41 No Road, Zero Degree, Bhukhand Kramank-122, Near My Logistic, Jabalpur, MP, 482002",
+    mapQuery: "Zero+Degree+Jabalpur+MP+482002",
+    contacts: [
+      { name: "Ranjeet Tiwari", role: "CMO", phone: "9826070860" },
+      { name: "Abhishek Kahar", role: "FSM", phone: "9584441894" },
+      { name: "Shrasti Shivhare", role: "BDE", phone: "9893304728" },
+      { name: "Durgesh Patel", role: "Dispatch Executive", phone: "9827424308" }
+    ]
+  }
+};
+
+function selectBranch(city) {
+  const b = BRANCHES[city];
+  if (!b) return;
+
+  document.getElementById('branchTitle').textContent = b.title;
+  document.getElementById('branchAddress').textContent = b.address;
+  document.getElementById('branchMapLink').href = `https://www.google.com/maps/search/?api=1&query=${b.mapQuery}`;
+
+  document.querySelectorAll('.branch-btn').forEach(btn => {
+    btn.className = 'branch-btn px-5 py-2.5 rounded-full text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-blue-50';
+  });
+  const activeBtn = document.getElementById(`btn-${city}`);
+  if (activeBtn) {
+    activeBtn.className = 'branch-btn px-5 py-2.5 rounded-full text-sm font-bold transition bg-brand-blue text-white shadow';
+  }
+
+  const container = document.getElementById('branchContacts');
+  container.innerHTML = b.contacts.map(c => `
+    <div class="bg-brand-light rounded-xl p-4 border border-slate-200 flex flex-col justify-between">
+      <div>
+        <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-brand-blue bg-blue-50 px-2.5 py-0.5 rounded-full mb-2">${c.role}</span>
+        <div class="font-extrabold text-brand-navy text-base">${c.name}</div>
+      </div>
+      <a href="tel:+91${c.phone}" class="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-emerald-700 hover:text-emerald-800">
+        📞 +91 ${c.phone}
+      </a>
+    </div>
+  `).join('');
+}
+
+document.addEventListener('DOMContentLoaded', () => selectBranch('indore'));
+</script>
 {% endblock %}
