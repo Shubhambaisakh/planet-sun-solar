@@ -511,8 +511,8 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 
-<!-- 13. Testimonials -->
-<section class="py-20 bg-brand-light">
+<!-- 13. Testimonials (Pastel Auto-Slider) -->
+<section class="py-20 bg-brand-light overflow-hidden">
   <div class="max-w-7xl mx-auto px-4">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
       <div>
@@ -522,22 +522,65 @@ document.addEventListener('DOMContentLoaded', () => {
       <a href="/contact/" class="text-brand-blue font-bold text-sm hover:underline">Share Your Story ↗</a>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {% for t in testimonials %}
-      <div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-100 flex flex-col justify-between">
-        <div>
-          <div class="text-amber-400 text-sm mb-3">★★★★★</div>
-          <p class="text-slate-600 text-sm leading-relaxed italic">"{{ t.quote }}"</p>
+    {% set pastel_themes = [
+      "from-sky-50 to-blue-100/70 border-sky-200",
+      "from-amber-50 to-orange-100/70 border-amber-200",
+      "from-emerald-50 to-teal-100/70 border-emerald-200",
+      "from-violet-50 to-purple-100/70 border-purple-200",
+      "from-rose-50 to-pink-100/70 border-rose-200",
+      "from-cyan-50 to-sky-100/70 border-cyan-200"
+    ] %}
+    {% set extra_reviews = [
+      {"name": "Vikram Joshi", "role": "Homeowner", "city": "Indore", "quote": "Our 5 kW rooftop system under PM Surya Ghar Yojana was commissioned on time, and the subsidy arrived directly in our bank account."},
+      {"name": "Suresh Tiwari", "role": "Cold Storage Owner", "city": "Jabalpur", "quote": "Planet Sun India's 80 kW solar plant drastically reduced our daytime power expenses. Their team's technical support is always prompt."},
+      {"name": "Meena Deshmukh", "role": "School Principal", "city": "Bhopal", "quote": "Clean installation, transparent pricing, and zero hassle with DISCOM net-metering. Our campus now runs on clean solar energy."}
+    ] %}
+    {% set all_reviews = testimonials + extra_reviews %}
+
+    <div class="overflow-hidden" id="testimonialViewport">
+      <div id="testimonialTrack" class="flex gap-6 transition-transform duration-700 ease-in-out">
+        {% for t in all_reviews %}
+        {% set theme = pastel_themes[loop.index0 % (pastel_themes | length)] %}
+        <div class="w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] shrink-0 bg-gradient-to-br {{ theme }} rounded-3xl p-7 shadow-sm border flex flex-col justify-between">
+          <div>
+            <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+            <p class="text-slate-700 text-sm leading-relaxed italic">"{{ t.quote }}"</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-200/70">
+            <div class="font-extrabold text-brand-navy">{{ t.name }}</div>
+            <div class="text-xs text-slate-500 font-medium">{{ t.role }} • {{ t.city }}</div>
+          </div>
         </div>
-        <div class="mt-6 pt-4 border-t border-slate-100">
-          <div class="font-bold text-brand-navy">{{ t.name }}</div>
-          <div class="text-xs text-slate-500">{{ t.role }} • {{ t.city }}</div>
-        </div>
+        {% endfor %}
       </div>
-      {% endfor %}
     </div>
   </div>
 </section>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const track = document.getElementById('testimonialTrack');
+  const viewport = document.getElementById('testimonialViewport');
+  if (!track || !viewport) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  let index = 0;
+  let paused = false;
+  viewport.addEventListener('mouseenter', () => { paused = true; });
+  viewport.addEventListener('mouseleave', () => { paused = false; });
+
+  setInterval(() => {
+    if (paused) return;
+    const cards = track.children;
+    if (cards.length <= 1) return;
+    const visibleCount = window.innerWidth >= 1024 ? 3 : (window.innerWidth >= 768 ? 2 : 1);
+    const maxIndex = Math.max(0, cards.length - visibleCount);
+    index = index >= maxIndex ? 0 : index + 1;
+    const cardWidth = cards[0].getBoundingClientRect().width + 24;
+    track.style.transform = `translateX(-${index * cardWidth}px)`;
+  }, 2000);
+});
+</script>
 
 <!-- 14. Latest News & Blog -->
 <section class="py-20 bg-white">
