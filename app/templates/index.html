@@ -287,15 +287,19 @@
   </div>
   <div class="overflow-hidden">
     <div class="animate-marquee gap-10 items-center">
+      {% for _ in range(2) %}
+      <div class="px-6 py-3 bg-brand-light rounded-xl border border-slate-200 flex items-center justify-center h-16 min-w-[160px]">
+        <img src="/static/images/partners/tata.png" alt="Tata Power Solar" class="h-10 w-auto object-contain" />
+      </div>
       {% for p in partners %}
-      <div class="px-8 py-4 bg-brand-light rounded-xl border border-slate-200 font-extrabold text-brand-navy tracking-wider text-lg whitespace-nowrap">
+      <div class="px-8 py-3 bg-brand-light rounded-xl border border-slate-200 font-extrabold text-brand-navy tracking-wider text-lg whitespace-nowrap flex items-center justify-center h-16">
+        {% if p.name == 'Havells' %}
+        <img src="/static/images/partners/havells.png" alt="Havells" class="h-10 w-auto object-contain" />
+        {% else %}
         {{ p.logo_text }}
+        {% endif %}
       </div>
       {% endfor %}
-      {% for p in partners %}
-      <div class="px-8 py-4 bg-brand-light rounded-xl border border-slate-200 font-extrabold text-brand-navy tracking-wider text-lg whitespace-nowrap">
-        {{ p.logo_text }}
-      </div>
       {% endfor %}
     </div>
   </div>
