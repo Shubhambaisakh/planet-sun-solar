@@ -286,12 +286,12 @@
     <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Authorized Tier-1 Solar Partners</span>
   </div>
   <div class="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-    <div class="animate-marquee gap-14 items-center py-2">
+    <div class="animate-marquee gap-6 items-center py-2">
       {% set partner_logos = ['tata (1).png', 'havelles (1).png', '3.3 (1).png', '4.4 (1).png', '5.5 (1).png', '6.6 (1).png', '7.7 (1).png'] %}
       {% for _ in range(2) %}
       {% for logo in partner_logos %}
-      <div class="flex items-center justify-center w-40 h-14 shrink-0 hover:scale-110 transition-transform duration-300">
-        <img src="/static/images/partners/{{ logo }}" alt="Solar Partner" class="h-12 w-36 object-contain" />
+      <div class="flex items-center justify-center w-44 h-20 shrink-0 hover:scale-110 transition-transform duration-300">
+        <img src="/static/images/partners/{{ logo }}" alt="Solar Partner" class="h-16 w-40 object-contain" />
       </div>
       {% endfor %}
       {% endfor %}
