@@ -183,24 +183,28 @@
   </div>
 </section>
 
-<!-- 7. Working Process -->
-<section class="py-20 bg-brand-light">
+<!-- 7. Working Process (Playful Pastel Journey) -->
+<section class="py-20 bg-white overflow-hidden">
   <div class="max-w-7xl mx-auto px-4">
     <div class="text-center max-w-2xl mx-auto mb-14">
-      <span class="inline-block bg-blue-100 text-brand-blue text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full mb-3">Working Process</span>
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy">Easy Steps For Solar And Renewable Energy</h2>
+      <span class="inline-block bg-purple-100 text-purple-700 text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full mb-3">Working Process</span>
+      <h2 data-pop-letters class="text-3xl sm:text-4xl font-extrabold text-brand-navy">Easy Steps For Solar And Renewable Energy</h2>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
       {% set steps = [
-        ("Step - 01", "Free Consultation & Site Analysis", "Our engineers assess your roof, energy bills, and shading to recommend the ideal system."),
-        ("Step - 02", "System Design & Proposal", "Custom 3D engineering layout, ROI projection, and transparent subsidy-adjusted pricing."),
-        ("Step - 03", "Approvals & Documentation", "We handle DISCOM feasibility, net-metering, and PM Surya Ghar / Kusum portal filings."),
-        ("Step - 04", "Installation & Commissioning", "Rapid, safe installation by certified technicians followed by grid synchronization.")
+        ("01", "Step - 01", "🔍", "Free Consultation & Site Analysis", "Our engineers assess your roof, energy bills, and shading to recommend the ideal system.", "from-violet-50 to-purple-100/70 border-purple-200 hover:border-purple-400", "text-purple-400/35", "bg-purple-200/80 text-purple-800", ""),
+        ("02", "Step - 02", "📐", "System Design & Proposal", "Custom 3D engineering layout, ROI projection, and transparent subsidy-adjusted pricing.", "from-rose-50 to-pink-100/70 border-rose-200 hover:border-rose-400", "text-rose-400/35", "bg-rose-200/80 text-rose-800", "lg:mt-6"),
+        ("03", "Step - 03", "📋", "Approvals & Documentation", "We handle DISCOM feasibility, net-metering, and PM Surya Ghar / Kusum portal filings.", "from-amber-50 to-yellow-100/70 border-amber-200 hover:border-amber-400", "text-amber-400/35", "bg-amber-200/80 text-amber-900", ""),
+        ("04", "Step - 04", "⚡", "Installation & Commissioning", "Rapid, safe installation by certified technicians followed by grid synchronization.", "from-teal-50 to-emerald-100/70 border-teal-200 hover:border-teal-400", "text-teal-400/35", "bg-teal-200/80 text-teal-900", "lg:mt-6")
       ] %}
-      {% for badge, title, desc in steps %}
-      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 relative">
-        <span class="inline-block bg-brand-blue text-white text-xs font-bold px-3 py-1 rounded-full mb-4">{{ badge }}</span>
+      {% for num, badge, icon, title, desc, card_cls, num_cls, pill_cls, offset_cls in steps %}
+      <div class="group bg-gradient-to-br {{ card_cls }} {{ offset_cls }} rounded-3xl p-6 shadow-sm hover:shadow-xl border hover:-translate-y-2 transition-all duration-300 relative overflow-hidden">
+        <span class="text-6xl font-extrabold {{ num_cls }} absolute right-4 top-3 group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-300 select-none">{{ num }}</span>
+        <div class="flex items-center gap-2.5 mb-4">
+          <span class="w-10 h-10 rounded-2xl bg-white/80 shadow-xs flex items-center justify-center text-lg">{{ icon }}</span>
+          <span class="inline-block {{ pill_cls }} text-xs font-extrabold px-3 py-1 rounded-full">{{ badge }}</span>
+        </div>
         <h3 class="text-lg font-extrabold text-brand-navy mb-2">{{ title }}</h3>
         <p class="text-sm text-slate-600 leading-relaxed">{{ desc }}</p>
       </div>
