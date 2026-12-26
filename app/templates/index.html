@@ -514,42 +514,54 @@ document.addEventListener('DOMContentLoaded', () => {
 <!-- 13. Testimonials -->
 <section class="py-20 bg-gradient-to-b from-[#061B4E] to-[#0B49B7] text-white overflow-hidden">
   <div class="max-w-7xl mx-auto px-4">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
       <div>
         <span class="inline-block bg-white/15 text-blue-100 text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full mb-3">Testimonials</span>
         <h2 class="text-3xl sm:text-4xl font-extrabold text-white">What Our Clients Say About Us</h2>
       </div>
-      <div class="flex items-center gap-4">
-        <button id="testimonialPauseBtn" type="button" aria-label="Pause slider" class="text-xs font-bold bg-white/15 hover:bg-white/25 text-white px-3.5 py-1.5 rounded-full border border-white/20 transition">
+      <div class="flex items-center gap-4 shrink-0">
+        <button id="testimonialPauseBtn" type="button" aria-label="Pause slider" class="text-xs font-bold bg-white/15 hover:bg-white/25 text-white px-4 py-1.5 rounded-full border border-white/20 transition">
           Pause
         </button>
-        <a href="/contact/" class="text-white font-bold text-sm hover:text-[#FBBF24] transition">Share Your Story ↗</a>
+        <a href="/contact/" class="text-white font-bold text-sm hover:text-[#FBBF24] transition whitespace-nowrap">Share Your Story ↗</a>
       </div>
     </div>
 
+    {% set card_themes = [
+      ("bg-[#E0F0FF]", "border-[#0284C7]"),
+      ("bg-[#DDF7EA]", "border-[#059669]"),
+      ("bg-[#FFE9DC]", "border-[#EA580C]"),
+      ("bg-[#EEE7FF]", "border-[#7C3AED]"),
+      ("bg-[#FFF5CC]", "border-[#D97706]")
+    ] %}
+
     <!-- Slider Viewport -->
     <div class="relative">
-      <div class="overflow-hidden py-6" id="testimonialViewport">
+      <div class="overflow-hidden py-4 px-1" id="testimonialViewport">
         <div id="testimonialTrack" class="flex gap-6 transition-transform duration-500 ease-out items-stretch">
+          {% for _ in range(2) %}
           {% for t in testimonials %}
+          {% set idx = (loop.index0) % (card_themes | length) %}
+          {% set bg_cls, border_cls = card_themes[idx] %}
           {% set parts = t.name.split(' ') %}
           {% set initials = (parts[0][0] ~ (parts[1][0] if parts|length > 1 else '')) | upper %}
-          <div class="testimonial-card w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] shrink-0 bg-white text-[#061B4E] rounded-2xl p-7 border-t-4 border-[#FBBF24] shadow-xl flex flex-col justify-between relative transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-[1.06] hover:-translate-y-[10px] hover:shadow-[0_20px_50px_rgba(29,115,242,0.55)] hover:z-20">
+          <div class="testimonial-card w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] shrink-0 {{ bg_cls }} text-[#061B4E] rounded-2xl p-7 border-t-4 {{ border_cls }} shadow-xl flex flex-col justify-between relative transition-all duration-300 hover:scale-[1.05] hover:-translate-y-2 hover:shadow-2xl hover:z-20">
             <div>
-              <span class="text-6xl font-serif text-slate-200 leading-none select-none block -mb-4">“</span>
+              <span class="text-6xl font-serif text-[#061B4E]/15 leading-none select-none block -mb-4">“</span>
               <div class="text-[#FBBF24] text-sm mb-3 tracking-wider">★★★★★</div>
-              <p class="text-slate-600 text-sm leading-relaxed not-italic">"{{ t.quote }}"</p>
+              <p class="text-[#061B4E]/85 text-sm leading-relaxed not-italic">"{{ t.quote }}"</p>
             </div>
-            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-3">
+            <div class="mt-6 pt-4 border-t border-[#061B4E]/10 flex items-center gap-3">
               <div class="w-10 h-10 rounded-full bg-[#061B4E] text-white font-extrabold text-xs flex items-center justify-center shrink-0">
                 {{ initials }}
               </div>
               <div>
                 <div class="font-extrabold text-[#061B4E] text-sm">{{ t.name }}</div>
-                <div class="text-xs text-slate-500">{{ t.role }} • {{ t.city }}</div>
+                <div class="text-xs text-[#061B4E]/70">{{ t.role }} • {{ t.city }}</div>
               </div>
             </div>
           </div>
+          {% endfor %}
           {% endfor %}
         </div>
       </div>
@@ -579,45 +591,38 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let index = 0;
-  let paused = prefersReduced;
+  let paused = false;
   let touchStartX = 0;
 
-  if (prefersReduced && pauseBtn) pauseBtn.textContent = 'Paused';
+  const totalUnique = Math.max(1, Math.floor(cards.length / 2));
 
-  const getVisible = () => (window.innerWidth >= 1024 ? 3 : (window.innerWidth >= 768 ? 2 : 1));
-
-  // Build dots
   if (dotsContainer) {
-    cards.forEach((_, i) => {
+    for (let i = 0; i < totalUnique; i++) {
       const dot = document.createElement('button');
       dot.type = 'button';
       dot.ariaLabel = `Slide ${i + 1}`;
       dot.className = 'w-2.5 h-2.5 rounded-full bg-white/30 transition-all';
       dot.addEventListener('click', () => { index = i; updateSlider(); });
       dotsContainer.appendChild(dot);
-    });
+    }
   }
 
   const updateSlider = () => {
-    const visible = getVisible();
-    const maxIndex = Math.max(0, cards.length - visible);
-    if (index > maxIndex) index = 0;
-    if (index < 0) index = maxIndex;
+    if (index >= totalUnique) index = 0;
+    if (index < 0) index = totalUnique - 1;
 
-    const cardWidth = cards[0].getBoundingClientRect().width + 24;
-    track.style.transform = `translateX(-${index * cardWidth}px)`;
-
-    // Center card emphasis
-    const centerIdx = visible === 3 ? index + 1 : index;
-    cards.forEach((c, i) => {
-      if (i === centerIdx) {
-        c.classList.add('scale-[1.03]', 'opacity-100');
-        c.classList.remove('opacity-80', 'scale-[0.97]');
-      } else {
-        c.classList.add('opacity-80', 'scale-[0.97]');
-        c.classList.remove('scale-[1.03]', 'opacity-100');
-      }
-    });
+    if (prefersReduced) {
+      track.style.transition = 'opacity 0.35s ease';
+      track.style.opacity = '0.6';
+      setTimeout(() => {
+        const cardWidth = cards[0].getBoundingClientRect().width + 24;
+        track.style.transform = `translateX(-${index * cardWidth}px)`;
+        track.style.opacity = '1';
+      }, 150);
+    } else {
+      const cardWidth = cards[0].getBoundingClientRect().width + 24;
+      track.style.transform = `translateX(-${index * cardWidth}px)`;
+    }
 
     if (dotsContainer) {
       Array.from(dotsContainer.children).forEach((d, i) => {
@@ -634,9 +639,9 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   viewport.addEventListener('mouseenter', () => { paused = true; });
-  viewport.addEventListener('mouseleave', () => { if (!prefersReduced && pauseBtn?.textContent !== 'Play') paused = false; });
+  viewport.addEventListener('mouseleave', () => { if (pauseBtn?.textContent !== 'Play') paused = false; });
   viewport.addEventListener('focusin', () => { paused = true; });
-  viewport.addEventListener('focusout', () => { if (!prefersReduced && pauseBtn?.textContent !== 'Play') paused = false; });
+  viewport.addEventListener('focusout', () => { if (pauseBtn?.textContent !== 'Play') paused = false; });
 
   viewport.addEventListener('touchstart', (e) => { paused = true; touchStartX = e.touches[0].clientX; }, { passive: true });
   viewport.addEventListener('touchend', (e) => {
@@ -647,11 +652,10 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', updateSlider);
   updateSlider();
 
-  if (!prefersReduced) {
-    setInterval(() => {
-      if (!paused) { index++; updateSlider(); }
-    }, 2000);
-  }
+  // Auto-play every 3 seconds
+  setInterval(() => {
+    if (!paused) { index++; updateSlider(); }
+  }, 3000);
 });
 </script>
 
