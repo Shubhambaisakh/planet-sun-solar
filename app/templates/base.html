@@ -162,12 +162,12 @@
   </main>
 
   <!-- Floating Solar Calculator Tab -->
-  <a href="/solar-calculator/" class="fixed right-0 top-1/2 -translate-y-1/2 z-30 bg-brand-blue hover:bg-brand-dark text-white font-bold text-xs tracking-wider uppercase py-4 px-2.5 rounded-l-xl shadow-lg floating-calc-tab transition">
+  <a href="/solar-calculator/" class="hidden md:block fixed right-0 top-1/2 -translate-y-1/2 z-30 bg-brand-blue hover:bg-brand-dark text-white font-bold text-xs tracking-wider uppercase py-3.5 px-2.5 rounded-l-xl shadow-lg floating-calc-tab transition">
     ☀ Solar Calculator
   </a>
 
   <!-- Floating WhatsApp CTA -->
-  <a href="https://wa.me/{{ settings.whatsapp_number }}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fixed bottom-6 right-6 z-30 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-xl flex items-center justify-center text-2xl transition transform hover:scale-110">
+  <a href="https://wa.me/{{ settings.whatsapp_number }}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fixed bottom-5 right-5 z-30 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-xl flex items-center justify-center text-xl sm:text-2xl transition-transform duration-200 hover:scale-110">
     💬
   </a>
 
@@ -246,7 +246,7 @@
     </div>
   </footer>
 
-  <script src="/static/js/main.js?v=4"></script>
+  <script src="/static/js/main.js?v=5"></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>

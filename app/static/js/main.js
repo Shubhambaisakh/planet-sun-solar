@@ -180,4 +180,18 @@ document.addEventListener('DOMContentLoaded', () => {
       .map((ch) => (ch === ' ' ? ' ' : `<span class="pop-letter">${ch}</span>`))
       .join('');
   });
+
+  // Staggered Scroll Reveal for Feature Cards
+  const revealCards = document.querySelectorAll('.reveal-card');
+  if (revealCards.length > 0) {
+    const revealObs = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealCards.forEach((card) => revealObs.observe(card));
+  }
 });
