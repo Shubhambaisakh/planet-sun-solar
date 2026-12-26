@@ -1,12 +1,8 @@
 <!-- Solar Savings Calculator Widget -->
-<section id="savings-calculator" class="relative pt-14 pb-20 bg-gradient-to-b from-[#061B4E] to-[#0B49B7] overflow-hidden">
-  <!-- Faint Solar-Panel Grid Pattern -->
-  <div class="pointer-events-none absolute inset-0 opacity-30" style="background-image: linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px); background-size: 40px 40px;"></div>
-  <!-- Soft Gold Sun Glow -->
-  <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[520px] rounded-full bg-[#FBBF24]/15 blur-3xl"></div>
-  <div class="relative z-10 max-w-3xl mx-auto px-4">
+<section id="savings-calculator" class="relative pt-8 md:pt-0 pb-14 bg-gradient-to-b from-[#EEF5FF] to-[#DCEBFF]">
+  <div class="relative z-20 max-w-3xl mx-auto px-4 md:-mt-16">
     <!-- Calculator Card -->
-    <div class="bg-white rounded-3xl shadow-xl p-6 sm:p-8">
+    <div class="bg-white rounded-3xl shadow-[0_20px_50px_rgba(11,73,183,0.12)] p-6 sm:p-8">
         
         <!-- Header -->
         <div class="flex items-start justify-between mb-6">
@@ -30,14 +26,14 @@
             onclick="togglePropertyType('residential')" 
             id="btn-residential"
             class="property-type-btn active flex items-center justify-center gap-2 py-4 rounded-xl font-bold text-sm sm:text-base transition-all duration-300 shadow-sm">
-            <span class="text-lg">🏠</span> Residential
+            <span class="text-lg"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg></span> Residential
           </button>
           <button 
             type="button" 
             onclick="togglePropertyType('commercial')" 
             id="btn-commercial"
             class="property-type-btn flex items-center justify-center gap-2 py-4 rounded-xl font-bold text-sm sm:text-base transition-all duration-300 shadow-sm">
-            <span class="text-lg">🏢</span> Commercial
+            <span class="text-lg"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg></span> Commercial
           </button>
         </div>
 
