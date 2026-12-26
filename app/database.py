@@ -99,7 +99,7 @@ def init_db() -> None:
             ("email", "md@planetsunindia.com"),
             ("phone_1", "+91 91094 44443"),
             ("phone_2", "+91 97111 10458"),
-            ("whatsapp_number", "919109444443"),
+            ("whatsapp_number", "919711110458"),
             ("address", "Godown No. 02, Survey No. 248, 256 and 257, Pawan Nagar, Musakheri, Indore, MP, 452001"),
             ("office_hours", "Mon - Sat (10.00AM - 06.30PM)"),
             ("years_experience", "08+"),

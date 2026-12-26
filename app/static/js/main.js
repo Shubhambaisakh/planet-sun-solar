@@ -98,16 +98,25 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       try {
+        const formData = new FormData(form);
         const res = await fetch('/api/leads', {
           method: 'POST',
-          body: new FormData(form),
+          body: formData,
         });
         const data = await res.json();
         if (statusBox) {
           statusBox.classList.remove('hidden', 'text-red-600', 'bg-red-50');
           statusBox.classList.add('text-emerald-700', 'bg-emerald-50', 'p-3', 'rounded-lg', 'text-sm', 'font-medium');
-          statusBox.textContent = data.message || 'Submitted successfully!';
+          statusBox.textContent = data.message || 'Submitted successfully! Redirecting to WhatsApp...';
         }
+        const name = formData.get('name') || '';
+        const phone = formData.get('phone') || '';
+        const email = formData.get('email') || '';
+        const city = formData.get('city') || '';
+        const source = formData.get('source') || 'Website Enquiry';
+        const msg = formData.get('message') || '';
+        const waText = `Hello Planet Sun India,\nNew ${source}:\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nCity: ${city}${msg ? '\nMessage: ' + msg : ''}`;
+        window.open(`https://wa.me/919711110458?text=${encodeURIComponent(waText)}`, '_blank');
         form.reset();
       } catch (err) {
         if (statusBox) {
