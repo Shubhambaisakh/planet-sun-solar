@@ -199,7 +199,7 @@
         ("04", "Step - 04", "⚡", "Installation & Commissioning", "Rapid, safe installation by certified technicians followed by grid synchronization.", "from-teal-50 to-emerald-100/70 border-teal-200", "text-teal-400/35", "bg-teal-200/80 text-teal-900")
       ] %}
       {% for num, badge, icon, title, desc, card_cls, num_cls, pill_cls in steps %}
-      <div class="bg-gradient-to-br {{ card_cls }} rounded-3xl p-6 shadow-sm border relative overflow-hidden flex flex-col justify-between">
+      <div class="bg-gradient-to-br {{ card_cls }} rounded-3xl p-6 shadow-md hover:shadow-2xl hover:-translate-y-2 hover:scale-[1.03] transition-all duration-300 border relative overflow-hidden flex flex-col justify-between">
         <span class="text-6xl font-extrabold {{ num_cls }} absolute right-4 top-3 select-none">{{ num }}</span>
         <div>
           <div class="flex items-center gap-2.5 mb-4">
