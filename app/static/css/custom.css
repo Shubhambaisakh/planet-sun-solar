@@ -64,6 +64,15 @@ body {
   color: #1D72F2;
 }
 
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float-gentle {
+  animation: gentleFloat 3.6s ease-in-out infinite;
+}
+
 .reveal-card {
   opacity: 0;
   transform: translateY(20px);
@@ -84,7 +93,16 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .reveal-card {
+  @keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float-gentle {
+  animation: gentleFloat 3.6s ease-in-out infinite;
+}
+
+.reveal-card {
     opacity: 1 !important;
     transform: none !important;
   }

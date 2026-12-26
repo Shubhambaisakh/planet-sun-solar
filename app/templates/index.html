@@ -99,14 +99,23 @@
 <!-- 5. About Us -->
 <section class="py-20 bg-gradient-to-b from-white to-brand-light overflow-hidden">
   <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-    <div class="relative flex items-center justify-center group">
-      <div class="grid grid-cols-2 gap-5 items-center">
-        <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=600&q=80" alt="Solar Farm" class="rounded-3xl shadow-[0_15px_35px_rgba(11,73,184,0.2)] border-2 border-white h-72 w-full object-cover group-hover:-translate-y-2 transition duration-500" />
-        <img src="https://images.unsplash.com/photo-1558449028-b53a39d100fc?auto=format&fit=crop&w=600&q=80" alt="Rooftop Solar" class="rounded-3xl shadow-[0_15px_35px_rgba(11,73,184,0.2)] border-2 border-white h-80 w-full object-cover mt-8 group-hover:translate-y-2 transition duration-500" />
+    <div class="relative flex flex-col justify-center">
+      <!-- Large Background Solar Photo -->
+      <div class="relative w-4/5 sm:w-3/4 h-72 sm:h-96 rounded-3xl overflow-hidden shadow-[0_18px_40px_rgba(11,73,183,0.22)] border-2 border-white">
+        <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=800&q=80" alt="Solar Farm" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#061B4E]/45 via-transparent to-transparent"></div>
       </div>
-      <div class="absolute bg-gradient-to-br from-brand-blue to-brand-navy text-white w-40 h-40 rounded-full border-4 border-white shadow-[0_0_35px_rgba(29,114,242,0.55)] flex flex-col items-center justify-center text-center p-3 hover:scale-110 transition duration-300">
-        <span class="text-3xl font-extrabold text-amber-300">{{ settings.years_experience }}</span>
-        <span class="text-xs font-bold leading-tight mt-1">Years Of Experience</span>
+
+      <!-- Smaller Overlapping Lower Photo -->
+      <div class="relative w-3/5 sm:w-3/5 h-48 sm:h-64 -mt-20 sm:-mt-28 ml-auto rounded-3xl overflow-hidden shadow-[0_18px_40px_rgba(11,73,183,0.28)] border-4 border-white z-10">
+        <img src="https://images.unsplash.com/photo-1558449028-b53a39d100fc?auto=format&fit=crop&w=800&q=80" alt="Rooftop Solar" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#061B4E]/45 via-transparent to-transparent"></div>
+      </div>
+
+      <!-- Floating 08+ Badge -->
+      <div class="animate-float-gentle absolute left-6 sm:left-10 bottom-6 sm:bottom-10 z-20 bg-gradient-to-br from-[#0B49B7] to-[#061B4E] text-white w-32 h-32 sm:w-36 sm:h-36 rounded-full border-4 border-white shadow-[0_12px_35px_rgba(29,115,242,0.45)] flex flex-col items-center justify-center text-center p-3">
+        <span class="text-2xl sm:text-3xl font-extrabold text-amber-300" data-counter-target="{{ settings.years_experience }}">{{ settings.years_experience }}</span>
+        <span class="text-[11px] font-bold leading-tight mt-1">Years Of Experience</span>
       </div>
     </div>
 
