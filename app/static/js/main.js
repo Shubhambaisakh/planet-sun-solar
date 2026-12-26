@@ -172,13 +172,19 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Letter-by-letter pop effect on hover
+  // Letter-by-letter pop effect on hover (never split words mid-word)
   document.querySelectorAll('[data-pop-letters]').forEach((el) => {
     const text = el.textContent.trim();
     el.innerHTML = text
-      .split('')
-      .map((ch) => (ch === ' ' ? ' ' : `<span class="pop-letter">${ch}</span>`))
-      .join('');
+      .split(/\s+/)
+      .map(
+        (word) =>
+          `<span class="inline-block whitespace-nowrap">${word
+            .split('')
+            .map((ch) => `<span class="pop-letter">${ch}</span>`)
+            .join('')}</span>`
+      )
+      .join(' ');
   });
 
   // Staggered Scroll Reveal for Feature Cards
