@@ -98,7 +98,7 @@ def init_db() -> None:
             ("hero_subtitle", "Empowering homes, farms, and industries across India with high-efficiency solar energy systems, government-approved subsidies, and 24/7 engineering support."),
             ("email", "md@planetsunindia.com"),
             ("phone_1", "+91 91094 44443"),
-            ("phone_2", "+91 98933 10834"),
+            ("phone_2", "+91 97111 10458"),
             ("whatsapp_number", "919109444443"),
             ("address", "Godown No. 02, Survey No. 248, 256 and 257, Pawan Nagar, Musakheri, Indore, MP, 452001"),
             ("office_hours", "Mon - Sat (10.00AM - 06.30PM)"),
