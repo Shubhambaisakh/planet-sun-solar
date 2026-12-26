@@ -11,12 +11,15 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
+  overflow-x: hidden;
 }
 
 body {
   font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px;
   color: #1E293B;
   background-color: #FFFFFF;
+  overflow-x: hidden;
 }
 
 .watermark-num {
