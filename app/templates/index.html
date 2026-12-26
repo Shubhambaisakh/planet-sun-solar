@@ -677,7 +677,6 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="relative">
       <div class="overflow-hidden py-4 px-1" id="testimonialViewport">
         <div id="testimonialTrack" class="flex gap-6 transition-transform duration-500 ease-out items-stretch">
-          {% for _ in range(2) %}
           {% for t in testimonials %}
           {% set idx = (loop.index0) % (card_themes | length) %}
           {% set bg_cls, border_cls = card_themes[idx] %}
@@ -699,7 +698,6 @@ document.addEventListener('DOMContentLoaded', () => {
               </div>
             </div>
           </div>
-          {% endfor %}
           {% endfor %}
         </div>
       </div>
@@ -739,7 +737,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let paused = false;
   let touchStartX = 0;
 
-  const totalUnique = Math.max(1, Math.floor(cards.length / 2));
+  const totalUnique = cards.length;
 
   if (dotsContainer) {
     for (let i = 0; i < totalUnique; i++) {

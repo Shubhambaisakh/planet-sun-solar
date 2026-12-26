@@ -224,6 +224,48 @@ def init_db() -> None:
                 "Their engineering quality and post-installation monitoring for our 150 kW industrial rooftop plant are unmatched. Truly a reliable EPC partner.",
                 5,
             ),
+            (
+                "Vikram Joshi",
+                "Homeowner",
+                "Indore",
+                "Our 5 kW rooftop system under PM Surya Ghar Yojana was commissioned on time, and the ₹78,000 subsidy arrived directly in our bank account.",
+                5,
+            ),
+            (
+                "Suresh Tiwari",
+                "Cold Storage Owner",
+                "Jabalpur",
+                "Planet Sun India's 80 kW solar plant drastically reduced our daytime power expenses. Their team's technical support is always prompt.",
+                5,
+            ),
+            (
+                "Meena Deshmukh",
+                "School Principal",
+                "Bhopal",
+                "Clean installation, transparent pricing, and zero hassle with DISCOM net-metering. Our campus now runs on clean solar energy.",
+                5,
+            ),
+            (
+                "Deepak Agrawal",
+                "Dairy Farm Owner",
+                "Dewas",
+                "Switching our chilling unit to a 30 kW solar system cut our diesel generator dependency by more than 80%.",
+                5,
+            ),
+            (
+                "Kavita Raghuvanshi",
+                "Hospital Administrator",
+                "Gwalior",
+                "Reliable daytime power is critical for our clinic. Their hybrid solar setup works seamlessly during grid fluctuations.",
+                5,
+            ),
+            (
+                "Harishankar Patidar",
+                "Authorized Dealer",
+                "Ratlam",
+                "As a B2B partner, their Tier-1 panel stock availability and fast dispatch from the Indore warehouse keep our projects on schedule.",
+                5,
+            ),
         ]
         cur.executemany(
             "INSERT INTO testimonials (name, role, city, quote, rating) VALUES (?, ?, ?, ?, ?)",
