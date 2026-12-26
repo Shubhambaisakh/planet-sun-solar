@@ -1,11 +1,12 @@
 <!-- Solar Savings Calculator Widget -->
-<section id="savings-calculator" class="relative pt-14 pb-4 bg-gradient-to-b from-[#EFF6FF] via-white to-white overflow-hidden">
-  <!-- Subtle Sun Pattern Glow -->
-  <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[520px] rounded-full bg-amber-300/15 blur-3xl"></div>
+<section id="savings-calculator" class="relative pt-14 pb-20 bg-gradient-to-b from-[#061B4E] to-[#0B49B7] overflow-hidden">
+  <!-- Faint Solar-Panel Grid Pattern -->
+  <div class="pointer-events-none absolute inset-0 opacity-30" style="background-image: linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px); background-size: 40px 40px;"></div>
+  <!-- Soft Gold Sun Glow -->
+  <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[520px] rounded-full bg-[#FBBF24]/15 blur-3xl"></div>
   <div class="relative z-10 max-w-3xl mx-auto px-4">
     <!-- Calculator Card -->
-    <div class="bg-white rounded-3xl p-1 shadow-[0_20px_50px_rgba(11,73,184,0.12)] border border-blue-100">
-      <div class="bg-white rounded-[22px] p-6 sm:p-8">
+    <div class="bg-white rounded-3xl shadow-xl p-6 sm:p-8">
         
         <!-- Header -->
         <div class="flex items-start justify-between mb-6">
@@ -107,8 +108,14 @@
           * Estimates based on 5.5 sun hours/day in Bhopal. Actual savings may vary. Subsidy eligible under PM Surya Ghar Yojana.
         </p>
 
-      </div>
     </div>
+  </div>
+
+  <!-- Smooth Curved Divider into Why Choose Us -->
+  <div class="pointer-events-none absolute bottom-0 inset-x-0 overflow-hidden leading-none">
+    <svg viewBox="0 0 1440 60" class="w-full h-10 sm:h-14 block" preserveAspectRatio="none">
+      <path d="M0,30 C360,65 1080,0 1440,35 L1440,60 L0,60 Z" fill="#EEF5FF"></path>
+    </svg>
   </div>
 </section>
 
