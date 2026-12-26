@@ -204,27 +204,43 @@
   </div>
 </section>
 
-<!-- 9. Request A Quote -->
-<section class="grid grid-cols-1 lg:grid-cols-2">
-  <div class="h-80 lg:h-auto">
-    <img src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=1000&q=80" alt="Solar Engineer" class="w-full h-full object-cover" />
-  </div>
-  <div class="bg-brand-light p-8 sm:p-14 lg:p-16 flex flex-col justify-center">
-    <span class="inline-block w-fit bg-blue-100 text-brand-blue text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full mb-3">Request A Quote</span>
-    <h2 class="text-3xl font-extrabold text-brand-navy mb-2">Ready To Switch To Solar?</h2>
-    <p class="text-slate-600 text-sm mb-6">Fill out the form below and receive a customized solar proposal within 24 hours.</p>
+<!-- 9. Request A Quote (Unique Floating Split Card) -->
+<section class="py-20 bg-brand-navy relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.45)] border border-white/15 bg-white">
+      <!-- Left Image + Floating Glass Highlights -->
+      <div class="lg:col-span-5 relative min-h-[320px] lg:min-h-full">
+        <img src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=1000&q=80" alt="Solar Engineer" class="absolute inset-0 w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/95 via-brand-navy/40 to-transparent"></div>
+        <div class="relative z-10 h-full p-8 flex flex-col justify-end text-white space-y-3">
+          <span class="inline-block w-fit bg-amber-400 text-brand-navy text-xs font-extrabold px-3.5 py-1 rounded-full">⚡ 24-HOUR PROPOSAL</span>
+          <h3 class="text-2xl font-extrabold leading-snug">Save Up To 80% On Electricity Bills</h3>
+          <div class="flex flex-wrap gap-2 pt-1 text-xs font-semibold text-blue-100">
+            <span class="bg-white/10 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/15">✔ Free Site Survey</span>
+            <span class="bg-white/10 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/15">✔ ₹78,000 Subsidy Help</span>
+          </div>
+        </div>
+      </div>
 
-    <form data-lead-form class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      <input type="hidden" name="source" value="Homepage Request A Quote" />
-      <input type="text" name="name" placeholder="Your Name *" required class="bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue" />
-      <input type="email" name="email" placeholder="Your Email *" required class="bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue" />
-      <input type="tel" name="phone" placeholder="Phone Number *" required class="bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue" />
-      <input type="text" name="city" placeholder="City *" required class="bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue" />
-      <div data-form-status class="hidden sm:col-span-2"></div>
-      <button type="submit" class="sm:col-span-2 bg-brand-blue hover:bg-brand-dark text-white font-bold py-3.5 rounded-xl shadow-md transition">
-        Submit Quote Request ↗
-      </button>
-    </form>
+      <!-- Right Form -->
+      <div class="lg:col-span-7 p-8 sm:p-12 lg:p-14 flex flex-col justify-center bg-white">
+        <span class="inline-block w-fit bg-blue-50 text-brand-blue text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full mb-3">Request A Quote</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mb-2">Ready To Switch To Solar?</h2>
+        <p class="text-slate-500 text-sm mb-7">Fill out the form below and receive a customized solar proposal within 24 hours.</p>
+
+        <form data-lead-form class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <input type="hidden" name="source" value="Homepage Request A Quote" />
+          <input type="text" name="name" placeholder="Your Name *" required class="bg-brand-light border border-slate-200 rounded-xl px-4 py-3.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue transition" />
+          <input type="email" name="email" placeholder="Your Email *" required class="bg-brand-light border border-slate-200 rounded-xl px-4 py-3.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue transition" />
+          <input type="tel" name="phone" placeholder="Phone Number *" required class="bg-brand-light border border-slate-200 rounded-xl px-4 py-3.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue transition" />
+          <input type="text" name="city" placeholder="City *" required class="bg-brand-light border border-slate-200 rounded-xl px-4 py-3.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue transition" />
+          <div data-form-status class="hidden sm:col-span-2"></div>
+          <button type="submit" class="sm:col-span-2 bg-gradient-to-r from-brand-blue to-brand-azure hover:from-brand-dark hover:to-brand-blue text-white font-extrabold py-4 rounded-xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300">
+            Submit Quote Request ↗
+          </button>
+        </form>
+      </div>
+    </div>
   </div>
 </section>
 
