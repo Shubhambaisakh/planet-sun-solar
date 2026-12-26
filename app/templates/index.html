@@ -286,15 +286,15 @@
     <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Authorized Tier-1 Solar Partners</span>
   </div>
   <div class="overflow-hidden">
-    <div class="animate-marquee gap-10 items-center">
+    <div class="animate-marquee gap-12 items-center">
       {% for _ in range(2) %}
-      <div class="px-6 py-3 bg-brand-light rounded-xl border border-slate-200 flex items-center justify-center h-16 min-w-[160px]">
-        <img src="/static/images/partners/tata.png" alt="Tata Power Solar" class="h-10 w-auto object-contain" />
+      <div class="flex items-center justify-center w-40 h-14 shrink-0">
+        <img src="/static/images/partners/tata.png" alt="Tata Power Solar" class="h-12 w-36 object-contain" />
       </div>
       {% for p in partners %}
-      <div class="px-8 py-3 bg-brand-light rounded-xl border border-slate-200 font-extrabold text-brand-navy tracking-wider text-lg whitespace-nowrap flex items-center justify-center h-16">
+      <div class="flex items-center justify-center w-40 h-14 shrink-0 font-extrabold text-brand-navy tracking-wider text-lg whitespace-nowrap">
         {% if p.name == 'Havells' %}
-        <img src="/static/images/partners/havells.png" alt="Havells" class="h-10 w-auto object-contain" />
+        <img src="/static/images/partners/havells.png" alt="Havells" class="h-12 w-36 object-contain" />
         {% else %}
         {{ p.logo_text }}
         {% endif %}
