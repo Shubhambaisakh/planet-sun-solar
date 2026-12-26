@@ -47,3 +47,155 @@ body {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
 }
+
+.pop-letter {
+  display: inline-block;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.22s ease;
+  cursor: default;
+}
+
+.pop-letter:hover {
+  transform: translateY(-7px) scale(1.22);
+  color: #1D72F2;
+}
+
+/* ===== HERO SLIDER STYLES ===== */
+.hero-slider-section {
+  position: relative;
+  min-height: 600px;
+  overflow: hidden;
+}
+
+.hero-slider {
+  display: flex;
+  width: 300%;
+  height: 100%;
+  transition: transform 0.6s ease-in-out;
+}
+
+.hero-slide {
+  position: relative;
+  width: 33.333%;
+  flex-shrink: 0;
+  height: 100%;
+}
+
+.hero-slide.active {
+  /* Managed by transform on parent */
+}
+
+/* Navigation Arrows */
+.hero-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.95);
+  color: #051D4D;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.hero-nav-btn:hover {
+  background: #FCD34D;
+  color: #051D4D;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 6px 20px rgba(252, 211, 77, 0.4);
+}
+
+.hero-prev {
+  left: 20px;
+}
+
+.hero-next {
+  right: 20px;
+}
+
+@media (max-width: 768px) {
+  .hero-nav-btn {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .hero-prev {
+    left: 10px;
+  }
+  
+  .hero-next {
+    right: 10px;
+  }
+}
+
+/* Dot Indicators */
+.hero-dots {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  gap: 12px;
+}
+
+.hero-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+.hero-dot:hover {
+  background: rgba(255, 255, 255, 0.7);
+  transform: scale(1.2);
+}
+
+.hero-dot.active {
+  background: #FCD34D;
+  border-color: #FCD34D;
+  width: 32px;
+  border-radius: 6px;
+}
+
+@media (max-width: 768px) {
+  .hero-dots {
+    bottom: 20px;
+  }
+  
+  .hero-dot {
+    width: 10px;
+    height: 10px;
+  }
+  
+  .hero-dot.active {
+    width: 24px;
+  }
+}
+
+/* Slide Animation - Content fade in */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-slide > div > div {
+  animation: fadeInUp 0.6s ease-out;
+}
+

@@ -171,4 +171,13 @@ document.addEventListener('DOMContentLoaded', () => {
       observer.observe(c);
     });
   }
+
+  // Letter-by-letter pop effect on hover
+  document.querySelectorAll('[data-pop-letters]').forEach((el) => {
+    const text = el.textContent.trim();
+    el.innerHTML = text
+      .split('')
+      .map((ch) => (ch === ' ' ? ' ' : `<span class="pop-letter">${ch}</span>`))
+      .join('');
+  });
 });
