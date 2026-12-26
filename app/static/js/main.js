@@ -133,7 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!match) return;
       const target = parseInt(match[1], 10);
       const suffix = match[2] || '';
-      const duration = 850; // fast 0.85s count-up
+      const duration = 1600; // normal smooth 1.6s count-up
       const startTime = performance.now();
 
       const step = (now) => {
@@ -142,22 +142,27 @@ document.addEventListener('DOMContentLoaded', () => {
         const current = Math.floor(eased * target);
         el.textContent = current + suffix;
         if (progress < 1) {
-          requestAnimationFrame(step);
+          el._animFrame = requestAnimationFrame(step);
         } else {
           el.textContent = target + suffix;
         }
       };
-      requestAnimationFrame(step);
+      if (el._animFrame) cancelAnimationFrame(el._animFrame);
+      el._animFrame = requestAnimationFrame(step);
     };
 
-    const observer = new IntersectionObserver((entries, obs) => {
+    const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           animateCounter(entry.target);
-          obs.unobserve(entry.target);
+        } else {
+          if (entry.target._animFrame) cancelAnimationFrame(entry.target._animFrame);
+          const raw = entry.target.getAttribute('data-counter-target') || '';
+          const match = raw.match(/^(\d+)(.*)$/);
+          if (match) entry.target.textContent = '0' + (match[2] || '');
         }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.15 });
 
     counters.forEach((c) => {
       const raw = c.getAttribute('data-counter-target') || '';
