@@ -210,24 +210,17 @@ document.addEventListener('DOMContentLoaded', () => {
     revealCards.forEach((card) => revealObs.observe(card));
   }
 
-  // Header Scroll Behaviour: hide top bar, shrink header, frosted glass
+  // Header Scroll Behaviour: hide top bar, keep dark blue header fixed with soft shadow
   const topBar = document.getElementById('topBar');
   const mainHeader = document.getElementById('mainHeader');
-  const headerInner = document.getElementById('headerInner');
-  if (topBar && mainHeader && headerInner) {
+  if (topBar && mainHeader) {
     const onScroll = () => {
       if (window.scrollY > 24) {
         topBar.classList.add('!h-0', 'opacity-0', 'border-b-0');
-        mainHeader.classList.add('bg-white/90', 'backdrop-blur-md', 'shadow-md');
-        mainHeader.classList.remove('bg-white', 'shadow-sm');
-        headerInner.classList.remove('h-[76px]');
-        headerInner.classList.add('h-16');
+        mainHeader.classList.add('shadow-lg');
       } else {
         topBar.classList.remove('!h-0', 'opacity-0', 'border-b-0');
-        mainHeader.classList.remove('bg-white/90', 'backdrop-blur-md', 'shadow-md');
-        mainHeader.classList.add('bg-white', 'shadow-sm');
-        headerInner.classList.add('h-[76px]');
-        headerInner.classList.remove('h-16');
+        mainHeader.classList.remove('shadow-lg');
       }
     };
     window.addEventListener('scroll', onScroll, { passive: true });
