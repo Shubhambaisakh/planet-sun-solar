@@ -68,30 +68,30 @@
       </div>
     </div>
 
-    <!-- Main Header (76px) -->
-    <header id="mainHeader" class="bg-white shadow-sm border-b border-slate-100 transition-all duration-300">
-      <div id="headerInner" class="max-w-7xl mx-auto px-4 h-[76px] flex items-center justify-between gap-4 transition-all duration-300">
-        <!-- Logo (Subtle 3D Animated) -->
-        <a href="/" class="flex items-center gap-3 shrink-0 py-1 pr-2 perspective-[600px]">
-          <img src="/static/images/logo.png" alt="Planet Sun India" class="logo-3d h-[42px] lg:h-[56px] w-auto object-contain" />
+    <!-- Main Header (84px Dark Blue Gradient) -->
+    <header id="mainHeader" class="bg-gradient-to-r from-[#061B4E] to-[#0F2F66] shadow-md border-b border-white/10 transition-all duration-300">
+      <div id="headerInner" class="max-w-7xl mx-auto px-4 h-[84px] flex items-center justify-between gap-4 transition-all duration-300">
+        <!-- Logo (White) -->
+        <a href="/" class="flex items-center shrink-0 py-1 pr-2 perspective-[600px]">
+          <img src="/static/images/logo.png" alt="Planet Sun India" class="logo-3d h-[38px] lg:h-[52px] w-auto object-contain brightness-0 invert" />
         </a>
 
         <!-- Desktop Nav -->
-        <nav class="hidden lg:flex items-center gap-6 xl:gap-8 font-medium text-sm text-[#061B4E]">
+        <nav class="hidden lg:flex items-center gap-5 xl:gap-7 font-medium text-sm text-slate-200">
           {% set path = request.url.path %}
-          <a href="/" class="relative py-1 whitespace-nowrap group">
+          <a href="/" class="relative py-1 whitespace-nowrap group hover:text-white transition {% if path == '/' %}text-white font-semibold{% endif %}">
             <span>Home</span>
             <span class="absolute left-0 bottom-0 h-[2px] bg-[#FBBF24] transition-all duration-300 {% if path == '/' %}w-full{% else %}w-0 group-hover:w-full{% endif %}"></span>
           </a>
-          <a href="/about/" class="relative py-1 whitespace-nowrap group">
+          <a href="/about/" class="relative py-1 whitespace-nowrap group hover:text-white transition {% if '/about' in path %}text-white font-semibold{% endif %}">
             <span>About</span>
             <span class="absolute left-0 bottom-0 h-[2px] bg-[#FBBF24] transition-all duration-300 {% if '/about' in path %}w-full{% else %}w-0 group-hover:w-full{% endif %}"></span>
           </a>
 
           <div class="relative group py-5">
-            <button class="relative py-1 flex items-center gap-1 whitespace-nowrap">
+            <button class="relative py-1 flex items-center gap-1 whitespace-nowrap hover:text-white transition {% if '/service' in path %}text-white font-semibold{% endif %}">
               <span>Solar Solutions</span>
-              <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              <svg class="w-3.5 h-3.5 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
               <span class="absolute left-0 bottom-0 h-[2px] bg-[#FBBF24] transition-all duration-300 {% if '/service' in path %}w-full{% else %}w-0 group-hover:w-full{% endif %}"></span>
             </button>
             <div class="absolute left-0 top-full w-64 bg-white rounded-xl shadow-xl border border-slate-100 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
@@ -103,30 +103,34 @@
             </div>
           </div>
 
-          <a href="/dealership/" class="relative py-1 whitespace-nowrap group">
+          <a href="/dealership/" class="relative py-1 whitespace-nowrap group hover:text-white transition {% if '/dealership' in path %}text-white font-semibold{% endif %}">
             <span>Dealership</span>
             <span class="absolute left-0 bottom-0 h-[2px] bg-[#FBBF24] transition-all duration-300 {% if '/dealership' in path %}w-full{% else %}w-0 group-hover:w-full{% endif %}"></span>
           </a>
-          <a href="/investor-relations/" class="relative py-1 whitespace-nowrap group">
+          <a href="/investor-relations/" class="relative py-1 whitespace-nowrap group hover:text-white transition {% if '/investor-relations' in path %}text-white font-semibold{% endif %}">
             <span>Investor Relations</span>
             <span class="absolute left-0 bottom-0 h-[2px] bg-[#FBBF24] transition-all duration-300 {% if '/investor-relations' in path %}w-full{% else %}w-0 group-hover:w-full{% endif %}"></span>
           </a>
-          <a href="/blogs/" class="relative py-1 whitespace-nowrap group">
+          <a href="/blogs/" class="relative py-1 whitespace-nowrap group hover:text-white transition {% if '/blogs' in path or '/post' in path %}text-white font-semibold{% endif %}">
             <span>Blogs</span>
             <span class="absolute left-0 bottom-0 h-[2px] bg-[#FBBF24] transition-all duration-300 {% if '/blogs' in path or '/post' in path %}w-full{% else %}w-0 group-hover:w-full{% endif %}"></span>
+          </a>
+          <a href="/contact/" class="relative py-1 whitespace-nowrap group hover:text-white transition {% if '/contact' in path %}text-white font-semibold{% endif %}">
+            <span>Contact</span>
+            <span class="absolute left-0 bottom-0 h-[2px] bg-[#FBBF24] transition-all duration-300 {% if '/contact' in path %}w-full{% else %}w-0 group-hover:w-full{% endif %}"></span>
           </a>
         </nav>
 
         <!-- Header Actions -->
         <div class="flex items-center gap-3 shrink-0">
-          <button onclick="openSearchModal()" aria-label="Search" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-blue-50 text-[#061B4E] hover:text-[#0B49B7] flex items-center justify-center transition">
+          <button onclick="openSearchModal()" aria-label="Search" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
           </button>
-          <a href="/contact/" class="group hidden sm:inline-flex items-center gap-1.5 bg-gradient-to-r from-[#0B49B7] to-[#1D73F2] hover:from-[#061B4E] hover:to-[#0B49B7] text-white font-semibold text-sm px-5 py-2.5 rounded-full shadow-sm transition whitespace-nowrap">
-            <span>Contact</span>
+          <a href="https://wa.me/919109444443?text=Hello%20Planet%20Sun%20India%2C%20I%20would%20like%20a%20solar%20quote." target="_blank" rel="noopener" class="group hidden sm:inline-flex items-center gap-1.5 bg-[#FBBF24] hover:bg-amber-400 text-[#061B4E] font-extrabold text-sm px-5 py-2.5 rounded-full shadow-[0_0_20px_rgba(251,191,36,0.45)] transition whitespace-nowrap">
+            <span>Get Quote</span>
             <span class="inline-block transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
           </a>
-          <button onclick="openDrawer()" aria-label="Menu" class="lg:hidden w-9 h-9 rounded-full bg-[#061B4E] text-white flex items-center justify-center hover:bg-[#0B49B7] transition">
+          <button onclick="openDrawer()" aria-label="Menu" class="lg:hidden w-9 h-9 rounded-full bg-white/15 text-white flex items-center justify-center hover:bg-white/25 transition">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
           </button>
         </div>
