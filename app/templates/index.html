@@ -2,72 +2,60 @@
 
 {% block content %}
 
-<!-- 1. Hero Banner (3-Slide Horizontal Slider) -->
+<!-- 1. Hero Banner (Full-Width 3-Slide Horizontal Slider) -->
 <section id="heroSection" class="relative bg-[#061B4E] text-white overflow-hidden">
-  <div class="relative z-10 max-w-7xl mx-auto px-4 pt-10 pb-24 lg:pt-16 lg:pb-28 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-    <!-- Left (60%): Horizontal 3-Slide Track -->
-    <div id="heroTextArea" class="lg:col-span-7 order-1 overflow-hidden rounded-3xl relative">
-      <div id="heroTrack" class="flex transition-transform duration-[800ms] ease-out">
-        <!-- Slide 1: Home -->
-        <div class="hero-slide w-full shrink-0 relative min-h-[380px] sm:min-h-[420px] p-7 sm:p-10 flex flex-col justify-center overflow-hidden bg-gradient-to-br from-[#061B4E] via-[#0B49B7] to-[#1D73F2]">
-          <img src="https://images.unsplash.com/photo-1558449028-b53a39d100fc?auto=format&fit=crop&w=1200&q=80" alt="Home Solar" class="hero-slide-img absolute inset-0 w-full h-full object-cover opacity-35 scale-105 transition-transform duration-[3000ms] ease-out" />
-          <div class="pointer-events-none absolute -top-12 -right-12 w-56 h-56 rounded-full bg-[#FBBF24]/35 blur-2xl"></div>
-          <div class="relative z-10 space-y-4 text-left">
-            <span class="hero-stagger inline-block bg-white/15 border border-white/25 text-blue-100 text-xs font-bold px-3.5 py-1 rounded-full">Home Solar</span>
-            <h1 class="hero-stagger text-3xl sm:text-5xl font-extrabold leading-tight">Slide 1: Home Solar</h1>
-            <p class="hero-stagger text-blue-100 text-sm sm:text-base max-w-lg">Short description for slide 1.</p>
-            <div class="hero-stagger pt-1">
-              <a href="#hero-quote-form" class="inline-flex items-center gap-2 bg-[#FBBF24] hover:bg-amber-500 text-[#061B4E] font-extrabold px-6 py-3 rounded-full shadow-lg transition">Button 1 <span>↗</span></a>
-            </div>
-          </div>
-        </div>
+  <!-- Full-Width, Full-Height Background Track -->
+  <div class="absolute inset-0 z-0 overflow-hidden">
+    <div id="heroBgTrack" class="flex h-full w-full transition-transform duration-[800ms] ease-out">
+      <div class="w-full h-full shrink-0 relative">
+        <img src="https://images.unsplash.com/photo-1558449028-b53a39d100fc?auto=format&fit=crop&w=1600&q=85" alt="Home Solar" class="w-full h-full object-cover" />
+      </div>
+      <div class="w-full h-full shrink-0 relative">
+        <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1600&q=85" alt="Farm Solar" class="w-full h-full object-cover" />
+      </div>
+      <div class="w-full h-full shrink-0 relative">
+        <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1600&q=85" alt="Business Solar" class="w-full h-full object-cover" />
+      </div>
+    </div>
+  </div>
+  <!-- Navy Gradient Overlay for Text Readability -->
+  <div class="absolute inset-0 z-0 bg-gradient-to-r from-[#061B4E]/95 via-[#061B4E]/75 to-[#061B4E]/30"></div>
 
-        <!-- Slide 2: Farm -->
-        <div class="hero-slide w-full shrink-0 relative min-h-[380px] sm:min-h-[420px] p-7 sm:p-10 flex flex-col justify-center overflow-hidden bg-gradient-to-br from-emerald-950 via-[#0B49B7] to-[#061B4E]">
-          <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1200&q=80" alt="Farm Solar" class="hero-slide-img absolute inset-0 w-full h-full object-cover opacity-35 scale-105 transition-transform duration-[3000ms] ease-out" />
-          <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-35" viewBox="0 0 600 300" preserveAspectRatio="none">
-            <path d="M0,220 Q150,170 300,220 T600,200" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="8 6" />
-            <path d="M0,250 Q200,200 400,245 T600,230" fill="none" stroke="#34D399" stroke-width="2" stroke-dasharray="6 6" />
-          </svg>
-          <div class="relative z-10 space-y-4 text-center items-center flex flex-col">
-            <span class="hero-stagger inline-block bg-emerald-400/20 border border-emerald-300/30 text-emerald-100 text-xs font-bold px-3.5 py-1 rounded-full">Farm Solar</span>
-            <h2 class="hero-stagger text-3xl sm:text-5xl font-extrabold leading-tight">Slide 2: Farm Solar</h2>
-            <p class="hero-stagger text-blue-100 text-sm sm:text-base max-w-lg">Short description for slide 2.</p>
-            <div class="hero-stagger pt-1">
-              <a href="#hero-quote-form" class="inline-flex items-center gap-2 bg-[#FBBF24] hover:bg-amber-500 text-[#061B4E] font-extrabold px-6 py-3 rounded-full shadow-lg transition">Button 2 <span>↗</span></a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Slide 3: Business -->
-        <div class="hero-slide w-full shrink-0 relative min-h-[380px] sm:min-h-[420px] p-7 sm:p-10 flex flex-col justify-center overflow-hidden bg-gradient-to-br from-[#061B4E] via-[#0A2563] to-amber-950">
-          <div class="pointer-events-none absolute inset-0 opacity-25" style="background-image: linear-gradient(rgba(251,191,36,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(251,191,36,0.15) 1px, transparent 1px); background-size: 36px 36px;"></div>
-          <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80" alt="Business Solar" class="hero-slide-img absolute right-0 top-0 h-full w-1/2 object-cover opacity-40 skew-x-[-6deg] translate-x-6 scale-105 transition-transform duration-[3000ms] ease-out" />
-          <div class="relative z-10 space-y-4 text-left max-w-lg">
-            <span class="hero-stagger inline-block bg-amber-400/20 border border-amber-300/35 text-amber-200 text-xs font-bold px-3.5 py-1 rounded-full">Business Solar</span>
-            <h2 class="hero-stagger text-3xl sm:text-5xl font-extrabold leading-tight text-white">Slide 3: <span class="text-[#FBBF24]">Business Solar</span></h2>
-            <p class="hero-stagger text-blue-100 text-sm sm:text-base">Short description for slide 3.</p>
-            <div class="hero-stagger pt-1">
-              <a href="#hero-quote-form" class="inline-flex items-center gap-2 bg-[#FBBF24] hover:bg-amber-500 text-[#061B4E] font-extrabold px-6 py-3 rounded-full shadow-lg transition">Button 3 <span>↗</span></a>
-            </div>
-          </div>
+  <div class="relative z-10 max-w-7xl mx-auto px-4 pt-12 pb-24 lg:pt-20 lg:pb-28 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+    <!-- Left (60%): Slide Text Directly on Full-Width Background -->
+    <div id="heroTextArea" class="lg:col-span-7 order-1 flex flex-col justify-between min-h-[320px] sm:min-h-[360px]">
+      <div id="heroSlideContent" class="space-y-5 transition-opacity duration-300">
+        <span id="heroBadge" class="inline-block bg-white/15 border border-white/25 text-blue-100 text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full">
+          Home Solar
+        </span>
+        <h1 id="heroHeading" class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
+          Slide 1: Home Solar
+        </h1>
+        <p id="heroDesc" class="text-blue-100 text-base sm:text-lg max-w-2xl leading-relaxed">
+          Short description for slide 1.
+        </p>
+        <div class="flex flex-wrap gap-4 pt-1">
+          <a id="heroBtn" href="#hero-quote-form" class="bg-[#FBBF24] hover:bg-amber-500 text-[#061B4E] font-extrabold px-7 py-3.5 rounded-full shadow-lg transition inline-flex items-center gap-2">
+            Button 1 <span>↗</span>
+          </a>
         </div>
       </div>
 
-      <!-- 3-Second Progress Bar -->
-      <div class="h-1 bg-white/15 w-full">
-        <div id="heroProgressBar" class="h-full bg-[#FBBF24] w-0"></div>
-      </div>
-
-      <!-- Controls: Arrows + 3 Dots -->
-      <div class="flex items-center justify-between px-4 py-3 bg-[#041236]/60 backdrop-blur-sm">
-        <button id="heroPrev" type="button" aria-label="Previous slide" class="w-9 h-9 rounded-full bg-white/15 hover:bg-[#FBBF24] hover:text-[#061B4E] text-white flex items-center justify-center font-bold transition">‹</button>
-        <div id="heroDots" class="flex items-center gap-2">
-          <button type="button" onclick="goHeroSlide(0)" aria-label="Slide 1" class="hero-dot w-6 h-2.5 rounded-full bg-[#FBBF24] transition-all"></button>
-          <button type="button" onclick="goHeroSlide(1)" aria-label="Slide 2" class="hero-dot w-2.5 h-2.5 rounded-full bg-white/35 transition-all"></button>
-          <button type="button" onclick="goHeroSlide(2)" aria-label="Slide 3" class="hero-dot w-2.5 h-2.5 rounded-full bg-white/35 transition-all"></button>
+      <!-- Controls Directly on Background Below Text -->
+      <div class="pt-8 max-w-xs space-y-3">
+        <div class="flex items-center gap-4">
+          <button id="heroPrev" type="button" aria-label="Previous slide" class="w-9 h-9 rounded-full bg-white/15 hover:bg-[#FBBF24] hover:text-[#061B4E] text-white flex items-center justify-center font-bold transition">‹</button>
+          <div id="heroDots" class="flex items-center gap-2">
+            <button type="button" onclick="goHeroSlide(0)" aria-label="Slide 1" class="hero-dot w-6 h-2.5 rounded-full bg-[#FBBF24] transition-all"></button>
+            <button type="button" onclick="goHeroSlide(1)" aria-label="Slide 2" class="hero-dot w-2.5 h-2.5 rounded-full bg-white/35 transition-all"></button>
+            <button type="button" onclick="goHeroSlide(2)" aria-label="Slide 3" class="hero-dot w-2.5 h-2.5 rounded-full bg-white/35 transition-all"></button>
+          </div>
+          <button id="heroNext" type="button" aria-label="Next slide" class="w-9 h-9 rounded-full bg-white/15 hover:bg-[#FBBF24] hover:text-[#061B4E] text-white flex items-center justify-center font-bold transition">›</button>
         </div>
-        <button id="heroNext" type="button" aria-label="Next slide" class="w-9 h-9 rounded-full bg-white/15 hover:bg-[#FBBF24] hover:text-[#061B4E] text-white flex items-center justify-center font-bold transition">›</button>
+        <!-- Thin Progress Line Under Dots -->
+        <div class="h-0.5 bg-white/20 w-full rounded-full overflow-hidden">
+          <div id="heroProgressBar" class="h-full bg-[#FBBF24] w-0"></div>
+        </div>
       </div>
     </div>
 
@@ -101,20 +89,30 @@
 </section>
 
 <script>
+const HERO_SLIDES = [
+  { badge: "Home Solar", heading: "Slide 1: Home Solar", text: "Short description for slide 1.", button: "Button 1" },
+  { badge: "Farm Solar", heading: "Slide 2: Farm Solar", text: "Short description for slide 2.", button: "Button 2" },
+  { badge: "Business Solar", heading: "Slide 3: Business Solar", text: "Short description for slide 3.", button: "Button 3" }
+];
+
 document.addEventListener('DOMContentLoaded', () => {
-  const track = document.getElementById('heroTrack');
+  const bgTrack = document.getElementById('heroBgTrack');
   const textArea = document.getElementById('heroTextArea');
   const formBox = document.getElementById('hero-quote-form');
+  const slideContent = document.getElementById('heroSlideContent');
+  const badge = document.getElementById('heroBadge');
+  const heading = document.getElementById('heroHeading');
+  const desc = document.getElementById('heroDesc');
+  const btn = document.getElementById('heroBtn');
   const progressBar = document.getElementById('heroProgressBar');
   const prevBtn = document.getElementById('heroPrev');
   const nextBtn = document.getElementById('heroNext');
   const dots = document.querySelectorAll('.hero-dot');
-  if (!track) return;
+  if (!bgTrack) return;
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const total = 3;
-  const firstClone = track.children[0].cloneNode(true);
-  track.appendChild(firstClone);
+  const total = HERO_SLIDES.length;
+  bgTrack.appendChild(bgTrack.children[0].cloneNode(true));
 
   let idx = 0;
   let paused = false;
@@ -134,28 +132,41 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.goHeroSlide = (n) => {
     idx = n;
+    const active = ((idx % total) + total) % total;
+    const s = HERO_SLIDES[active];
+
     if (prefersReduced) {
-      track.style.transition = 'opacity 0.3s ease';
-      track.style.transform = `translateX(-${(idx % total) * 100}%)`;
+      bgTrack.style.transition = 'none';
+      bgTrack.style.transform = `translateX(-${active * 100}%)`;
     } else {
-      track.style.transition = 'transform 800ms cubic-bezier(0.22, 1, 0.36, 1)';
-      track.style.transform = `translateX(-${idx * 100}%)`;
+      bgTrack.style.transition = 'transform 800ms cubic-bezier(0.22, 1, 0.36, 1)';
+      bgTrack.style.transform = `translateX(-${idx * 100}%)`;
     }
 
-    const activeDot = ((idx % total) + total) % total;
+    if (slideContent) {
+      slideContent.style.opacity = '0';
+      setTimeout(() => {
+        if (badge) badge.textContent = s.badge;
+        if (heading) heading.textContent = s.heading;
+        if (desc) desc.textContent = s.text;
+        if (btn) btn.innerHTML = `${s.button} <span>↗</span>`;
+        slideContent.style.opacity = '1';
+      }, 150);
+    }
+
     dots.forEach((d, i) => {
-      d.className = i === activeDot
+      d.className = i === active
         ? 'hero-dot w-6 h-2.5 rounded-full bg-[#FBBF24] transition-all'
         : 'hero-dot w-2.5 h-2.5 rounded-full bg-white/35 transition-all';
     });
 
     resetProgress();
 
-    if (idx === total) {
+    if (!prefersReduced && idx === total) {
       setTimeout(() => {
-        track.style.transition = 'none';
+        bgTrack.style.transition = 'none';
         idx = 0;
-        track.style.transform = 'translateX(0%)';
+        bgTrack.style.transform = 'translateX(0%)';
       }, 820);
     }
   };
