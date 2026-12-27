@@ -71,9 +71,13 @@
     <!-- Main Header (84px Dark Blue Gradient) -->
     <header id="mainHeader" class="bg-gradient-to-r from-[#061B4E] to-[#0F2F66] shadow-md border-b border-white/10 transition-all duration-300">
       <div id="headerInner" class="max-w-7xl mx-auto px-4 h-[84px] flex items-center justify-between gap-4 transition-all duration-300">
-        <!-- Logo (White) -->
-        <a href="/" class="flex items-center shrink-0 py-1 pr-2 perspective-[600px]">
-          <img src="/static/images/logo.png" alt="Planet Sun India" class="logo-3d h-[38px] lg:h-[52px] w-auto object-contain brightness-0 invert" />
+        <!-- Logo (Full Color + Gold Tagline) -->
+        <a href="/" class="flex items-center gap-3 shrink-0 py-1 pr-2 perspective-[600px]">
+          <img src="/static/images/logo.png" alt="Planet Sun India" class="logo-3d h-[38px] lg:h-[48px] w-auto object-contain" />
+          <div class="hidden sm:block">
+            <div class="font-extrabold text-lg text-white leading-tight whitespace-nowrap">{{ settings.brand_short }}</div>
+            <div class="text-[10px] font-bold text-[#FBBF24] uppercase tracking-widest whitespace-nowrap">{{ settings.tagline }}</div>
+          </div>
         </a>
 
         <!-- Desktop Nav -->
