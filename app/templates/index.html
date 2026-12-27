@@ -3,7 +3,7 @@
 {% block content %}
 
 <!-- 1. Hero Banner (Full-Width 3-Slide Horizontal Slider) -->
-<section id="heroSection" class="relative bg-[#061B4E] text-white overflow-hidden">
+<section id="heroSection" class="relative bg-[#061B4E] text-white overflow-hidden lg:min-h-[560px]">
   <!-- Full-Width, Full-Height Background Track -->
   <div class="absolute inset-0 z-0 overflow-hidden">
     <div id="heroBgTrack" class="flex h-full w-full transition-transform duration-[800ms] ease-out">
@@ -52,9 +52,9 @@
           </div>
           <button id="heroNext" type="button" aria-label="Next slide" class="w-9 h-9 rounded-full bg-white/15 hover:bg-[#FBBF24] hover:text-[#061B4E] text-white flex items-center justify-center font-bold transition">›</button>
         </div>
-        <!-- Thin Progress Line Under Dots -->
+        <!-- Thin Progress Line Under Dots (transform-only, zero layout shift) -->
         <div class="h-0.5 bg-white/20 w-full rounded-full overflow-hidden">
-          <div id="heroProgressBar" class="h-full bg-[#FBBF24] w-0"></div>
+          <div id="heroProgressBar" class="h-full bg-[#FBBF24] w-full origin-left scale-x-0"></div>
         </div>
       </div>
     </div>
@@ -121,11 +121,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const resetProgress = () => {
     if (!progressBar) return;
     progressBar.style.transition = 'none';
-    progressBar.style.width = '0%';
+    progressBar.style.transform = 'scaleX(0)';
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        progressBar.style.transition = 'width 3000ms linear';
-        progressBar.style.width = '100%';
+        progressBar.style.transition = 'transform 3000ms linear';
+        progressBar.style.transform = 'scaleX(1)';
       });
     });
   };
