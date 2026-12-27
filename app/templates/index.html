@@ -92,8 +92,8 @@
     </div>
   </div>
 
-  <!-- Single Smooth Wave Transition into Calculator -->
-  <div class="pointer-events-none absolute bottom-0 inset-x-0 z-0 overflow-hidden leading-none">
+  <!-- Single Smooth Wave Transition into Calculator (bottom: -1px prevents subpixel seam) -->
+  <div class="pointer-events-none absolute -bottom-[1px] inset-x-0 z-0 overflow-hidden leading-none">
     <svg viewBox="0 0 1440 60" class="w-full h-10 sm:h-14 block" preserveAspectRatio="none">
       <path d="M0,30 C360,65 1080,0 1440,35 L1440,60 L0,60 Z" fill="#EEF5FF"></path>
     </svg>
