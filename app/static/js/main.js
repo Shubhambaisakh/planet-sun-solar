@@ -1,3 +1,5 @@
+const ENQUIRY_WA_NUMBER = '919711110458';
+
 // Search Modal Toggle
 function openSearchModal() {
   document.getElementById('searchModal')?.classList.remove('hidden');
@@ -83,53 +85,38 @@ document.addEventListener('DOMContentLoaded', () => {
   heroSliderInit();
 });
 
-// Generic AJAX Lead Form Handler
+// Generic Lead Form Handler -> Direct WhatsApp (no readonly DB fetch)
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('form[data-lead-form]').forEach((form) => {
-    form.addEventListener('submit', async (e) => {
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const btn = form.querySelector('button[type="submit"]');
       const statusBox = form.querySelector('[data-form-status]');
-      const originalText = btn ? btn.innerHTML : '';
+      const formData = new FormData(form);
+      const name = (formData.get('name') || '').toString().trim();
+      const rawPhone = (formData.get('phone') || '').toString().replace(/\D/g, '').replace(/^(91|0)/, '');
+      const email = (formData.get('email') || '').toString().trim();
+      const city = (formData.get('city') || '').toString().trim();
+      const source = (formData.get('source') || 'Website Enquiry').toString().trim();
+      const msg = (formData.get('message') || '').toString().trim();
 
-      if (btn) {
-        btn.disabled = true;
-        btn.innerHTML = 'Submitting...';
+      if (!name || !/^[6-9]\d{9}$/.test(rawPhone)) {
+        if (statusBox) {
+          statusBox.className = 'text-red-600 bg-red-50 p-3 rounded-lg text-sm font-medium';
+          statusBox.textContent = 'Please enter your name and a valid 10-digit Indian mobile number.';
+          statusBox.classList.remove('hidden');
+        }
+        return;
       }
 
-      try {
-        const formData = new FormData(form);
-        const res = await fetch('/api/leads', {
-          method: 'POST',
-          body: formData,
-        });
-        const data = await res.json();
-        if (statusBox) {
-          statusBox.classList.remove('hidden', 'text-red-600', 'bg-red-50');
-          statusBox.classList.add('text-emerald-700', 'bg-emerald-50', 'p-3', 'rounded-lg', 'text-sm', 'font-medium');
-          statusBox.textContent = data.message || 'Submitted successfully! Redirecting to WhatsApp...';
-        }
-        const name = formData.get('name') || '';
-        const phone = formData.get('phone') || '';
-        const email = formData.get('email') || '';
-        const city = formData.get('city') || '';
-        const source = formData.get('source') || 'Website Enquiry';
-        const msg = formData.get('message') || '';
-        const waText = `Hello Planet Sun India,\nNew ${source}:\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nCity: ${city}${msg ? '\nMessage: ' + msg : ''}`;
-        window.open(`https://wa.me/919711110458?text=${encodeURIComponent(waText)}`, '_blank');
-        form.reset();
-      } catch (err) {
-        if (statusBox) {
-          statusBox.classList.remove('hidden', 'text-emerald-700', 'bg-emerald-50');
-          statusBox.classList.add('text-red-600', 'bg-red-50', 'p-3', 'rounded-lg', 'text-sm', 'font-medium');
-          statusBox.textContent = 'Something went wrong. Please try again.';
-        }
-      } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.innerHTML = originalText;
-        }
+      const waText = `New solar enquiry (${source})\nName: ${name}\nMobile: ${rawPhone}\nEmail: ${email || 'N/A'}\nCity: ${city || 'N/A'}${msg ? '\nMessage: ' + msg : ''}`;
+      window.open(`https://wa.me/${ENQUIRY_WA_NUMBER}?text=${encodeURIComponent(waText)}`, '_blank');
+
+      if (statusBox) {
+        statusBox.className = 'text-emerald-700 bg-emerald-50 p-3 rounded-lg text-sm font-medium';
+        statusBox.textContent = 'WhatsApp is opening. Press Send to complete your enquiry.';
+        statusBox.classList.remove('hidden');
       }
+      form.reset();
     });
   });
 
