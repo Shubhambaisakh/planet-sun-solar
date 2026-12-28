@@ -31,7 +31,7 @@
   {% block head %}{% endblock %}
 </head>
 <body class="antialiased selection:bg-brand-blue selection:text-white overflow-x-hidden">
-  <!-- Instant Inline Loading Screen (appears before JS/Tailwind loads) -->
+  <!-- Instant Inline Interactive Solar Loading Screen -->
   <style>
     #psLoader {
       position: fixed;
@@ -41,58 +41,106 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(160deg, #061B4E 0%, #0B49B7 100%);
+      padding: 16px;
+      background: linear-gradient(180deg, #061B4E 0%, #0B49B7 55%, #1D73F2 100%);
       color: #FFFFFF;
       font-family: system-ui, -apple-system, sans-serif;
-      transition: opacity 0.4s ease, visibility 0.4s ease;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
     }
-    #psLoader.ps-hide {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    @keyframes psSweep {
-      0% { transform: translateX(-120%); }
-      100% { transform: translateX(220%); }
-    }
-    @keyframes psBar {
-      0% { transform: scaleX(0); }
-      100% { transform: scaleX(1); }
-    }
-    .ps-sweep { animation: psSweep 1.6s ease-in-out infinite; }
-    .ps-bar { transform-origin: left; animation: psBar 1.8s ease-out forwards; }
+    #psLoader.ps-hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    @keyframes psSpin { to { transform: rotate(360deg); } }
+    @keyframes psCloud { 0%, 100% { transform: translateX(-8px); } 50% { transform: translateX(10px); } }
+    @keyframes psDrop { 0% { transform: translateY(-10px); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateY(16px); opacity: 0; } }
+    @keyframes psPulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+    .ps-rays { transform-origin: 54px 44px; animation: psSpin 18s linear infinite; }
+    .ps-fan { transform-origin: 184px 96px; animation: psSpin 1.2s linear infinite; }
+    .ps-cloud { animation: psCloud 5s ease-in-out infinite; }
+    .ps-drop { animation: psDrop 1.4s ease-in infinite; }
+    .ps-cell { animation: psPulse 1.6s ease-in-out infinite; }
     @media (prefers-reduced-motion: reduce) {
-      .ps-sweep, .ps-bar { animation: none; }
-      .ps-bar { transform: scaleX(1); }
+      .ps-rays, .ps-fan, .ps-cloud, .ps-drop, .ps-cell { animation: none; }
     }
   </style>
   <div id="psLoader" role="status" aria-live="polite">
-    <svg width="96" height="76" viewBox="0 0 96 76" fill="none" aria-hidden="true">
-      <circle cx="48" cy="30" r="16" fill="#FBBF24" />
-      <g clip-path="url(#panelClip)">
-        <polygon points="14,68 28,36 68,36 82,68" fill="#0F2F66" stroke="#93C5FD" stroke-width="2" />
-        <line x1="21" y1="52" x2="75" y2="52" stroke="#60A5FA" stroke-width="1.2" />
-        <line x1="48" y1="36" x2="48" y2="68" stroke="#60A5FA" stroke-width="1.2" />
-        <rect class="ps-sweep" x="0" y="34" width="28" height="36" fill="rgba(251,191,36,0.35)" />
+    <svg width="240" height="145" viewBox="0 0 240 145" fill="none" style="max-width:100%;height:auto;" aria-hidden="true">
+      <!-- Drifting Clouds -->
+      <g class="ps-cloud" opacity="0.85">
+        <ellipse cx="130" cy="28" rx="18" ry="8" fill="#E0F2FE" />
+        <ellipse cx="142" cy="25" rx="12" ry="7" fill="#FFFFFF" />
       </g>
-      <defs><clipPath id="panelClip"><polygon points="14,68 28,36 68,36 82,68" /></clipPath></defs>
+      <!-- Smiling Interactive Sun -->
+      <g id="psSunBtn" onclick="psTapSun()" style="cursor:pointer;">
+        <g class="ps-rays" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round">
+          <line x1="54" y1="12" x2="54" y2="20" /><line x1="54" y1="68" x2="54" y2="76" />
+          <line x1="22" y1="44" x2="30" y2="44" /><line x1="78" y1="44" x2="86" y2="44" />
+          <line x1="31" y1="21" x2="37" y2="27" /><line x1="71" y1="61" x2="77" y2="67" />
+          <line x1="77" y1="21" x2="71" y2="27" /><line x1="37" y1="61" x2="31" y2="67" />
+        </g>
+        <circle cx="54" cy="44" r="18" fill="#FBBF24" />
+        <circle id="psEyeL" cx="48" cy="41" r="2" fill="#061B4E" />
+        <circle id="psEyeR" cx="60" cy="41" r="2" fill="#061B4E" />
+        <path d="M48 48 Q54 53 60 48" stroke="#061B4E" stroke-width="2" stroke-linecap="round" fill="none" />
+      </g>
+      <!-- Sunlight Particles -->
+      <circle class="ps-drop" cx="46" cy="70" r="2.2" fill="#FDE68A" />
+      <circle class="ps-drop" cx="60" cy="66" r="2.2" fill="#FDE68A" style="animation-delay:0.4s;" />
+      <!-- Rooftop Solar Panel -->
+      <polygon points="24,120 42,90 88,90 74,120" fill="#0F2F66" stroke="#93C5FD" stroke-width="2" />
+      <rect class="ps-cell" x="42" y="96" width="14" height="8" fill="#38BDF8" />
+      <rect class="ps-cell" x="59" y="96" width="14" height="8" fill="#38BDF8" style="animation-delay:0.4s;" />
+      <!-- Glowing Energy Wire -->
+      <path d="M80 112 Q115 128 150 112" stroke="#FBBF24" stroke-width="2.5" stroke-dasharray="5 4" />
+      <!-- House + Fan + Water Pump -->
+      <rect x="152" y="82" width="64" height="42" rx="4" fill="#E2E8F0" />
+      <polygon points="146,84 184,58 222,84" fill="#0B49B7" />
+      <rect x="160" y="94" width="14" height="14" rx="2" fill="#FBBF24" />
+      <g class="ps-fan" stroke="#061B4E" stroke-width="2" stroke-linecap="round">
+        <line x1="184" y1="90" x2="184" y2="102" /><line x1="178" y1="96" x2="190" y2="96" />
+      </g>
+      <path d="M216 114 Q228 110 232 124" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" fill="none" />
     </svg>
-    <img src="/static/images/logo.png" alt="Planet Sun India" style="height:44px;width:auto;margin-top:14px;filter:brightness(0) invert(1);" />
-    <div style="margin-top:14px;font-size:13px;font-weight:600;letter-spacing:0.04em;color:#E2E8F0;">Powering up...</div>
-    <div style="width:160px;height:2px;background:rgba(255,255,255,0.2);border-radius:99px;overflow:hidden;margin-top:10px;">
-      <div class="ps-bar" style="width:100%;height:100%;background:#FBBF24;"></div>
-    </div>
-    <div id="psFallback" style="display:none;margin-top:18px;text-align:center;font-size:13px;">
+
+    <div id="psEnergyCount" style="font-size:11px;font-weight:700;color:#FBBF24;min-height:16px;margin-top:2px;"></div>
+    <img src="/static/images/logo.png" alt="Planet Sun India" style="height:40px;width:auto;margin-top:8px;filter:brightness(0) invert(1);" />
+    <div id="psStageText" style="margin-top:10px;font-size:13px;font-weight:700;color:#FFFFFF;">Catching sunlight...</div>
+    <div id="psFactText" style="margin-top:4px;font-size:11px;color:#CBD5E1;text-align:center;max-width:280px;"></div>
+
+    <div id="psFallback" style="display:none;margin-top:14px;text-align:center;font-size:13px;">
       <button type="button" onclick="location.reload()" style="background:#FBBF24;color:#061B4E;font-weight:800;padding:8px 18px;border-radius:99px;border:none;cursor:pointer;">Reload</button>
       <div style="margin-top:8px;color:#CBD5E1;">Need help? Call <a href="tel:+919109444443" style="color:#FBBF24;font-weight:700;">+91 91094 44443</a></div>
     </div>
   </div>
   <script>
     (function () {
-      var done = false;
+      var done = false, energy = 0;
+      var facts = [
+        "Sunlight takes about 8 minutes to reach Earth.",
+        "Solar panels still work on cloudy days, just with less output.",
+        "Much of India gets around 300 sunny days a year."
+      ];
+      var factEl = document.getElementById('psFactText');
+      if (factEl) factEl.textContent = facts[Math.floor(Math.random() * facts.length)];
+
+      var stages = ["Catching sunlight...", "Charging panels...", "Lighting up your home..."];
+      var sIdx = 0;
+      var stageTimer = setInterval(function () {
+        sIdx = (sIdx + 1) % stages.length;
+        var st = document.getElementById('psStageText');
+        if (st) st.textContent = stages[sIdx];
+      }, 1200);
+
+      window.psTapSun = function () {
+        energy++;
+        var ec = document.getElementById('psEnergyCount');
+        var eyeR = document.getElementById('psEyeR');
+        if (ec) ec.textContent = "Energy +" + energy + " ✨";
+        if (eyeR) { eyeR.setAttribute('r', '0.5'); setTimeout(function () { eyeR.setAttribute('r', '2'); }, 250); }
+      };
+
       function hideLoader() {
         if (done) return;
         done = true;
+        clearInterval(stageTimer);
         var el = document.getElementById('psLoader');
         if (el) el.classList.add('ps-hide');
       }
