@@ -1,11 +1,8 @@
-import csv
-import io
-import json
 from pathlib import Path
 from typing import Optional
 
 from fastapi import FastAPI, Form, HTTPException, Request
-from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, StreamingResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
@@ -217,111 +214,3 @@ def calculate_solar(
 
     return JSONResponse({"status": "success", "result": result})
 
-
-# ---------------- ADMIN CMS ---------------- #
-
-
-@app.get("/admin", response_class=HTMLResponse)
-def admin_dashboard(request: Request):
-    conn = get_connection()
-    leads = [dict(r) for r in conn.execute("SELECT * FROM leads ORDER BY id DESC").fetchall()]
-    conn.close()
-    ctx = common_context(request)
-    ctx.update(
-        {
-            "leads": leads,
-            "blogs": get_blogs(),
-            "testimonials": get_testimonials(),
-            "stats": get_stats(),
-        }
-    )
-    return templates.TemplateResponse(request, "admin.html", ctx)
-
-
-@app.get("/admin/leads/export")
-def export_leads_csv():
-    conn = get_connection()
-    rows = conn.execute("SELECT * FROM leads ORDER BY id DESC").fetchall()
-    conn.close()
-
-    output = io.StringIO()
-    writer = csv.writer(output)
-    writer.writerow(["ID", "Source", "Name", "Email", "Phone", "City", "Subject", "Message", "Extra Data", "Created At"])
-    for r in rows:
-        writer.writerow([r["id"], r["source"], r["name"], r["email"], r["phone"], r["city"], r["subject"], r["message"], r["extra_data"], r["created_at"]])
-
-    output.seek(0)
-    return StreamingResponse(
-        iter([output.getvalue()]),
-        media_type="text/csv",
-        headers={"Content-Disposition": "attachment; filename=planetsun_leads.csv"},
-    )
-
-
-@app.post("/admin/settings")
-def update_settings(
-    phone_1: str = Form(...),
-    phone_2: str = Form(...),
-    email: str = Form(...),
-    address: str = Form(...),
-    years_experience: str = Form(...),
-):
-    conn = get_connection()
-    updates = [
-        (phone_1, "phone_1"),
-        (phone_2, "phone_2"),
-        (email, "email"),
-        (address, "address"),
-        (years_experience, "years_experience"),
-    ]
-    conn.executemany("UPDATE site_settings SET value = ? WHERE key = ?", updates)
-    conn.commit()
-    conn.close()
-    return RedirectResponse(url="/admin?saved=settings", status_code=303)
-
-
-@app.post("/admin/blogs/add")
-def add_blog(
-    title: str = Form(...),
-    slug: str = Form(...),
-    category: str = Form(...),
-    published_date: str = Form(...),
-    excerpt: str = Form(...),
-    content: str = Form(...),
-    image_url: str = Form("https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80"),
-):
-    conn = get_connection()
-    conn.execute(
-        """INSERT INTO blogs (slug, title, category, author, published_date, excerpt, content, image_url)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
-        (slug.strip(), title.strip(), category.strip(), "Planet Sun India Private Limited", published_date.strip(), excerpt.strip(), content.strip(), image_url.strip()),
-    )
-    conn.commit()
-    conn.close()
-    return RedirectResponse(url="/admin?saved=blog", status_code=303)
-
-
-@app.post("/admin/blogs/delete/{blog_id}")
-def delete_blog(blog_id: int):
-    conn = get_connection()
-    conn.execute("DELETE FROM blogs WHERE id = ?", (blog_id,))
-    conn.commit()
-    conn.close()
-    return RedirectResponse(url="/admin?deleted=blog", status_code=303)
-
-
-@app.post("/admin/testimonials/add")
-def add_testimonial(
-    name: str = Form(...),
-    role: str = Form(...),
-    city: str = Form(...),
-    quote: str = Form(...),
-):
-    conn = get_connection()
-    conn.execute(
-        "INSERT INTO testimonials (name, role, city, quote, rating) VALUES (?, ?, ?, ?, 5)",
-        (name.strip(), role.strip(), city.strip(), quote.strip()),
-    )
-    conn.commit()
-    conn.close()
-    return RedirectResponse(url="/admin?saved=testimonial", status_code=303)
