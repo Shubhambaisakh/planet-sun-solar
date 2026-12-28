@@ -249,6 +249,10 @@ document.addEventListener('DOMContentLoaded', () => {
       dot.style.opacity = overInput ? '0' : '1';
       ring.style.opacity = overInput ? '0' : '1';
       ring.classList.toggle('is-hover', Boolean(e.target.closest('a, button')));
+
+      const onDark = Boolean(e.target.closest('#topBar, #mainHeader, #heroSection, footer, .bg-brand-navy, .bg-brand-blue, .bg-brand-dark'));
+      dot.classList.toggle('is-light', onDark);
+      ring.classList.toggle('is-light', onDark);
     });
 
     document.addEventListener('mouseleave', () => {

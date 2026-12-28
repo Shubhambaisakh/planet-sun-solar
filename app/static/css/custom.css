@@ -113,24 +113,35 @@ body {
     transition: opacity 0.2s ease;
   }
   #psCursorDot {
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
     background: #EAB308;
-    margin: -4px 0 0 -4px;
+    margin: -3px 0 0 -3px;
+    transition: background 0.2s ease, opacity 0.2s ease;
   }
   #psCursorRing {
-    width: 68px;
-    height: 68px;
-    margin: -34px 0 0 -34px;
+    width: 42px;
+    height: 42px;
+    margin: -21px 0 0 -21px;
     border: 1.5px solid #EAB308;
     background: rgba(234, 179, 8, 0.08);
-    transition: width 0.2s ease, height 0.2s ease, margin 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+    transition: width 0.2s ease, height 0.2s ease, margin 0.2s ease, background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
   }
   #psCursorRing.is-hover {
-    width: 80px;
-    height: 80px;
-    margin: -40px 0 0 -40px;
+    width: 54px;
+    height: 54px;
+    margin: -27px 0 0 -27px;
     background: rgba(234, 179, 8, 0.16);
+  }
+  #psCursorDot.is-light {
+    background: #FFFFFF;
+  }
+  #psCursorRing.is-light {
+    border-color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.10);
+  }
+  #psCursorRing.is-light.is-hover {
+    background: rgba(255, 255, 255, 0.20);
   }
 }
 
@@ -200,24 +211,35 @@ body {
     transition: opacity 0.2s ease;
   }
   #psCursorDot {
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
     background: #EAB308;
-    margin: -4px 0 0 -4px;
+    margin: -3px 0 0 -3px;
+    transition: background 0.2s ease, opacity 0.2s ease;
   }
   #psCursorRing {
-    width: 68px;
-    height: 68px;
-    margin: -34px 0 0 -34px;
+    width: 42px;
+    height: 42px;
+    margin: -21px 0 0 -21px;
     border: 1.5px solid #EAB308;
     background: rgba(234, 179, 8, 0.08);
-    transition: width 0.2s ease, height 0.2s ease, margin 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+    transition: width 0.2s ease, height 0.2s ease, margin 0.2s ease, background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
   }
   #psCursorRing.is-hover {
-    width: 80px;
-    height: 80px;
-    margin: -40px 0 0 -40px;
+    width: 54px;
+    height: 54px;
+    margin: -27px 0 0 -27px;
     background: rgba(234, 179, 8, 0.16);
+  }
+  #psCursorDot.is-light {
+    background: #FFFFFF;
+  }
+  #psCursorRing.is-light {
+    border-color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.10);
+  }
+  #psCursorRing.is-light.is-hover {
+    background: rgba(255, 255, 255, 0.20);
   }
 }
 
