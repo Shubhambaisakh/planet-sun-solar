@@ -62,48 +62,24 @@
     }
   </style>
   <div id="psLoader" role="status" aria-live="polite">
-    <svg width="240" height="145" viewBox="0 0 240 145" fill="none" style="max-width:100%;height:auto;" aria-hidden="true">
-      <!-- Drifting Clouds -->
-      <g class="ps-cloud" opacity="0.85">
-        <ellipse cx="130" cy="28" rx="18" ry="8" fill="#E0F2FE" />
-        <ellipse cx="142" cy="25" rx="12" ry="7" fill="#FFFFFF" />
-      </g>
-      <!-- Smiling Interactive Sun -->
-      <g id="psSunBtn" onclick="psTapSun()" style="cursor:pointer;">
-        <g class="ps-rays" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round">
-          <line x1="54" y1="12" x2="54" y2="20" /><line x1="54" y1="68" x2="54" y2="76" />
-          <line x1="22" y1="44" x2="30" y2="44" /><line x1="78" y1="44" x2="86" y2="44" />
-          <line x1="31" y1="21" x2="37" y2="27" /><line x1="71" y1="61" x2="77" y2="67" />
-          <line x1="77" y1="21" x2="71" y2="27" /><line x1="37" y1="61" x2="31" y2="67" />
-        </g>
-        <circle cx="54" cy="44" r="18" fill="#FBBF24" />
-        <circle id="psEyeL" cx="48" cy="41" r="2" fill="#061B4E" />
-        <circle id="psEyeR" cx="60" cy="41" r="2" fill="#061B4E" />
-        <path d="M48 48 Q54 53 60 48" stroke="#061B4E" stroke-width="2" stroke-linecap="round" fill="none" />
-      </g>
-      <!-- Sunlight Particles -->
-      <circle class="ps-drop" cx="46" cy="70" r="2.2" fill="#FDE68A" />
-      <circle class="ps-drop" cx="60" cy="66" r="2.2" fill="#FDE68A" style="animation-delay:0.4s;" />
-      <!-- Rooftop Solar Panel -->
-      <polygon points="24,120 42,90 88,90 74,120" fill="#0F2F66" stroke="#93C5FD" stroke-width="2" />
-      <rect class="ps-cell" x="42" y="96" width="14" height="8" fill="#38BDF8" />
-      <rect class="ps-cell" x="59" y="96" width="14" height="8" fill="#38BDF8" style="animation-delay:0.4s;" />
-      <!-- Glowing Energy Wire -->
-      <path d="M80 112 Q115 128 150 112" stroke="#FBBF24" stroke-width="2.5" stroke-dasharray="5 4" />
-      <!-- House + Fan + Water Pump -->
-      <rect x="152" y="82" width="64" height="42" rx="4" fill="#E2E8F0" />
-      <polygon points="146,84 184,58 222,84" fill="#0B49B7" />
-      <rect x="160" y="94" width="14" height="14" rx="2" fill="#FBBF24" />
-      <g class="ps-fan" stroke="#061B4E" stroke-width="2" stroke-linecap="round">
-        <line x1="184" y1="90" x2="184" y2="102" /><line x1="178" y1="96" x2="190" y2="96" />
-      </g>
-      <path d="M216 114 Q228 110 232 124" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" fill="none" />
-    </svg>
+    <!-- Modern Glowing Solar Orb (Tap for fun boost!) -->
+    <div id="psSunBtn" onclick="psTapSun()" style="position:relative;width:128px;height:128px;display:flex;align-items:center;justify-content:center;cursor:pointer;">
+      <div style="position:absolute;inset:0;border-radius:9999px;background:radial-gradient(circle,rgba(251,191,36,0.35) 0%,rgba(251,191,36,0) 70%);"></div>
+      <svg width="128" height="128" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+        <circle cx="64" cy="64" r="56" stroke="rgba(251,191,36,0.35)" stroke-width="2" stroke-dasharray="18 10" class="ps-rays" style="transform-origin:64px 64px;" />
+        <circle cx="64" cy="64" r="42" stroke="rgba(56,189,248,0.55)" stroke-width="2" stroke-dasharray="12 8" class="ps-fan" style="transform-origin:64px 64px;animation-duration:6s;" />
+        <circle cx="64" cy="64" r="24" fill="#FBBF24" />
+        <circle cx="64" cy="64" r="16" fill="#FDE68A" />
+      </svg>
+    </div>
 
-    <div id="psEnergyCount" style="font-size:11px;font-weight:700;color:#FBBF24;min-height:16px;margin-top:2px;"></div>
-    <img src="/static/images/logo.png" alt="Planet Sun India" style="height:40px;width:auto;margin-top:8px;filter:brightness(0) invert(1);" />
-    <div id="psStageText" style="margin-top:10px;font-size:13px;font-weight:700;color:#FFFFFF;">Catching sunlight...</div>
-    <div id="psFactText" style="margin-top:4px;font-size:11px;color:#CBD5E1;text-align:center;max-width:280px;"></div>
+    <div id="psEnergyCount" style="font-size:12px;font-weight:700;color:#FBBF24;min-height:18px;margin-top:4px;"></div>
+    <img src="/static/images/logo.png" alt="Planet Sun India" style="height:44px;width:auto;margin-top:8px;filter:brightness(0) invert(1);" />
+    <div id="psStageText" style="margin-top:12px;font-size:14px;font-weight:700;letter-spacing:0.03em;color:#FFFFFF;">Catching sunlight...</div>
+    <div style="width:180px;height:3px;background:rgba(255,255,255,0.18);border-radius:99px;overflow:hidden;margin-top:10px;">
+      <div style="width:100%;height:100%;background:linear-gradient(90deg,#FBBF24,#38BDF8);transform-origin:left;animation:psPulse 1.4s ease-in-out infinite;"></div>
+    </div>
+    <div id="psFactText" style="margin-top:10px;font-size:11px;color:#CBD5E1;text-align:center;max-width:300px;"></div>
 
     <div id="psFallback" style="display:none;margin-top:14px;text-align:center;font-size:13px;">
       <button type="button" onclick="location.reload()" style="background:#FBBF24;color:#061B4E;font-weight:800;padding:8px 18px;border-radius:99px;border:none;cursor:pointer;">Reload</button>
