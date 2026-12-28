@@ -2,8 +2,8 @@
 
 {% block content %}
 
-<!-- 1. Hero Banner (Full-Bleed 3-Slide Slider) -->
-<section id="heroSection" class="relative bg-[#061B4E] text-white overflow-hidden min-h-[480px] sm:min-h-[540px] flex flex-col justify-between">
+<!-- 1. Hero Banner (Full-Bleed 3-Slide Slider, 100svh First Screen) -->
+<section id="heroSection" class="relative bg-[#061B4E] text-white overflow-hidden min-h-[calc(100svh-104px)] flex flex-col justify-between">
   <!-- Full-Width, Full-Height Background Track -->
   <div class="absolute inset-0 z-0 overflow-hidden">
     <div id="heroBgTrack" class="flex h-full w-full transition-transform duration-[800ms] ease-out">
@@ -27,10 +27,10 @@
   <div class="relative z-10 max-w-7xl w-full mx-auto px-4 pt-14 pb-8 sm:pt-20 sm:pb-10 flex-1 flex flex-col justify-center">
     <div id="heroTextArea" class="max-w-2xl">
       <div id="heroSlideContent" class="space-y-5 transition-opacity duration-300">
-        <h1 id="heroHeading" class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
+        <h1 id="heroHeading" class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.55)]">
           Power Your Home<br /><span class="text-[#FBBF24]">With Sunshine</span>
         </h1>
-        <p id="heroDesc" class="text-blue-100 text-base sm:text-lg max-w-xl leading-relaxed">
+        <p id="heroDesc" class="text-blue-100 text-base sm:text-lg max-w-xl leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">
           Rooftop solar with PM Surya Ghar subsidy assistance.
         </p>
         <div class="flex flex-wrap gap-4 pt-1">
@@ -42,26 +42,49 @@
           </a>
         </div>
       </div>
+
+      <!-- Unique Feature: Small Glass Monthly Bill Bar -->
+      <div class="mt-6 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 sm:p-4 max-w-lg flex flex-col sm:flex-row sm:items-center gap-3">
+        <div class="flex-1">
+          <div class="flex items-center justify-between text-xs font-bold text-blue-100 mb-1.5">
+            <span>Your monthly bill</span>
+            <span id="heroBillVal" class="text-[#FBBF24]">₹3,000</span>
+          </div>
+          <input id="heroBillSlider" type="range" min="500" max="20000" step="500" value="3000" oninput="document.getElementById('heroBillVal').textContent='₹'+parseInt(this.value).toLocaleString('en-IN')" class="w-full accent-[#FBBF24] cursor-pointer" />
+        </div>
+        <button type="button" onclick="jumpToCalcWithBill()" class="shrink-0 bg-white text-[#061B4E] hover:bg-[#FBBF24] font-extrabold text-xs px-4 py-2.5 rounded-xl transition whitespace-nowrap">
+          See my solar size →
+        </button>
+      </div>
     </div>
   </div>
 
-  <!-- Bottom 3 Tabs (Home, Farm, Business) with Gold Progress Line -->
-  <div class="relative z-10 max-w-7xl w-full mx-auto px-4 pb-6">
-    <div class="grid grid-cols-3 gap-3 sm:gap-5 max-w-xl">
-      <button type="button" onclick="goHeroSlide(0)" class="hero-tab text-left group py-2">
-        <div class="text-xs sm:text-sm font-bold text-white transition">Home</div>
+  <!-- Bottom 3 Tabs (One Glass Strip with Icons) -->
+  <div class="relative z-10 max-w-7xl w-full mx-auto px-4 pb-5">
+    <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-2 grid grid-cols-3 gap-2 max-w-xl">
+      <button type="button" onclick="goHeroSlide(0)" class="hero-tab text-left group px-3 py-2 rounded-xl transition">
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-white transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span>Home</span>
+        </div>
         <div class="h-0.5 bg-white/25 w-full rounded-full overflow-hidden mt-2">
           <div id="heroTabBar0" class="hero-tab-bar h-full bg-[#FBBF24] w-full origin-left scale-x-0"></div>
         </div>
       </button>
-      <button type="button" onclick="goHeroSlide(1)" class="hero-tab text-left group py-2">
-        <div class="text-xs sm:text-sm font-bold text-white/70 group-hover:text-white transition">Farm</div>
+      <button type="button" onclick="goHeroSlide(1)" class="hero-tab text-left group px-3 py-2 rounded-xl transition">
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-white/70 group-hover:text-white transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <span>Farm</span>
+        </div>
         <div class="h-0.5 bg-white/25 w-full rounded-full overflow-hidden mt-2">
           <div id="heroTabBar1" class="hero-tab-bar h-full bg-[#FBBF24] w-full origin-left scale-x-0"></div>
         </div>
       </button>
-      <button type="button" onclick="goHeroSlide(2)" class="hero-tab text-left group py-2">
-        <div class="text-xs sm:text-sm font-bold text-white/70 group-hover:text-white transition">Business</div>
+      <button type="button" onclick="goHeroSlide(2)" class="hero-tab text-left group px-3 py-2 rounded-xl transition">
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-white/70 group-hover:text-white transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+          <span>Business</span>
+        </div>
         <div class="h-0.5 bg-white/25 w-full rounded-full overflow-hidden mt-2">
           <div id="heroTabBar2" class="hero-tab-bar h-full bg-[#FBBF24] w-full origin-left scale-x-0"></div>
         </div>
@@ -70,8 +93,8 @@
   </div>
 </section>
 
-<!-- Slim Horizontal Quote Form Directly Below Hero -->
-<section id="hero-quote-form" class="bg-[#EEF5FF] py-6 border-b border-blue-100">
+<!-- Slim Horizontal Quote Form Directly Below Hero (32px space) -->
+<section id="hero-quote-form" class="bg-[#EEF5FF] pt-8 pb-6 border-b border-blue-100">
   <div class="max-w-7xl mx-auto px-4">
     <form data-lead-form class="bg-white rounded-2xl p-4 sm:p-5 shadow-lg border border-blue-100 grid grid-cols-1 md:grid-cols-5 gap-3 items-center">
       <input type="hidden" name="source" value="Hero Free Consultation" />
@@ -88,6 +111,16 @@
 </section>
 
 <script>
+function jumpToCalcWithBill() {
+  const bill = document.getElementById('heroBillSlider')?.value || 3000;
+  const calcInput = document.getElementById('monthly-bill');
+  const calcSlider = document.getElementById('bill-slider');
+  if (calcInput) calcInput.value = bill;
+  if (calcSlider) calcSlider.value = bill;
+  if (typeof calculateSolar === 'function') calculateSolar();
+  document.getElementById('savings-calculator')?.scrollIntoView({ behavior: 'smooth' });
+}
+
 const HERO_SLIDES = [
   {
     line1: "Power Your Home",

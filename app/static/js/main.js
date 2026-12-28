@@ -210,19 +210,30 @@ document.addEventListener('DOMContentLoaded', () => {
     revealCards.forEach((card) => revealObs.observe(card));
   }
 
-  // Header Scroll Behaviour: hide top bar, keep dark blue header fixed with soft shadow
+  // Header Scroll Behaviour: hide top bar, turn see-through header solid navy on scroll
   const topBar = document.getElementById('topBar');
   const mainHeader = document.getElementById('mainHeader');
   if (topBar && mainHeader) {
     const onScroll = () => {
       if (window.scrollY > 24) {
         topBar.classList.add('!h-0', 'opacity-0', 'border-b-0');
-        mainHeader.classList.add('shadow-lg');
+        mainHeader.classList.remove('bg-[#061B4E]/45', 'backdrop-blur-md');
+        mainHeader.classList.add('bg-[#061B4E]', 'shadow-lg');
       } else {
         topBar.classList.remove('!h-0', 'opacity-0', 'border-b-0');
-        mainHeader.classList.remove('shadow-lg');
+        mainHeader.classList.add('bg-[#061B4E]/45', 'backdrop-blur-md');
+        mainHeader.classList.remove('bg-[#061B4E]', 'shadow-lg');
       }
     };
     window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  // Desktop-only WhatsApp bubble: show once after 8 seconds, hide near forms
+  const waBubble = document.getElementById('waBubble');
+  if (waBubble && window.innerWidth >= 1024) {
+    setTimeout(() => {
+      waBubble.classList.remove('hidden');
+      waBubble.classList.add('lg:flex');
+    }, 8000);
   }
 });
