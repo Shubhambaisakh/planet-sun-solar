@@ -2,105 +2,125 @@
 
 {% block content %}
 
-<!-- 1. Hero Banner (Full-Width 3-Slide Horizontal Slider) -->
-<section id="heroSection" class="relative bg-[#061B4E] text-white overflow-hidden lg:min-h-[560px]">
+<!-- 1. Hero Banner (Full-Bleed 3-Slide Slider) -->
+<section id="heroSection" class="relative bg-[#061B4E] text-white overflow-hidden min-h-[480px] sm:min-h-[540px] flex flex-col justify-between">
   <!-- Full-Width, Full-Height Background Track -->
   <div class="absolute inset-0 z-0 overflow-hidden">
     <div id="heroBgTrack" class="flex h-full w-full transition-transform duration-[800ms] ease-out">
       <div class="w-full h-full shrink-0 relative">
-        <img src="/static/images/hero/slide1.png" alt="Home Solar" class="w-full h-full object-cover" />
+        <img src="/static/images/hero/slide1.png" alt="Home Solar" class="w-full h-full object-cover object-center" />
       </div>
       <div class="w-full h-full shrink-0 relative">
-        <img src="/static/images/hero/slide2.png" alt="Farm Solar" class="w-full h-full object-cover" />
+        <img src="/static/images/hero/slide2.png" alt="Farm Solar" class="w-full h-full object-cover object-center" />
       </div>
       <div class="w-full h-full shrink-0 relative">
-        <img src="/static/images/hero/slide3.png" alt="Business Solar" class="w-full h-full object-cover" />
+        <img src="/static/images/hero/slide3.png" alt="Business Solar" class="w-full h-full object-cover object-center" />
       </div>
     </div>
   </div>
-  <!-- Navy Gradient Overlay for Text Readability -->
-  <div class="absolute inset-0 z-0 bg-gradient-to-r from-[#061B4E]/95 via-[#061B4E]/75 to-[#061B4E]/30"></div>
+  <!-- Left-Only Navy Gradient (85% far left -> clear by middle) -->
+  <div class="absolute inset-0 z-0 pointer-events-none" style="background: linear-gradient(90deg, rgba(6,27,78,0.85) 0%, rgba(6,27,78,0.45) 38%, rgba(6,27,78,0) 60%);"></div>
+  <!-- Soft Warm Sun Glow in Top Right -->
+  <div class="pointer-events-none absolute -top-24 -right-24 z-0 w-96 h-96 rounded-full bg-[#FBBF24]/20 blur-3xl"></div>
 
-  <div class="relative z-10 max-w-7xl mx-auto px-4 pt-12 pb-24 lg:pt-20 lg:pb-28 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-    <!-- Left (60%): Slide Text Directly on Full-Width Background -->
-    <div id="heroTextArea" class="lg:col-span-7 order-1 flex flex-col justify-between min-h-[320px] sm:min-h-[360px]">
+  <!-- Hero Content -->
+  <div class="relative z-10 max-w-7xl w-full mx-auto px-4 pt-14 pb-8 sm:pt-20 sm:pb-10 flex-1 flex flex-col justify-center">
+    <div id="heroTextArea" class="max-w-2xl">
       <div id="heroSlideContent" class="space-y-5 transition-opacity duration-300">
-        <span id="heroBadge" class="inline-block bg-white/15 border border-white/25 text-blue-100 text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full">
-          Home Solar
-        </span>
         <h1 id="heroHeading" class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
-          Slide 1: Home Solar
+          Power Your Home<br /><span class="text-[#FBBF24]">With Sunshine</span>
         </h1>
-        <p id="heroDesc" class="text-blue-100 text-base sm:text-lg max-w-2xl leading-relaxed">
-          Short description for slide 1.
+        <p id="heroDesc" class="text-blue-100 text-base sm:text-lg max-w-xl leading-relaxed">
+          Rooftop solar with PM Surya Ghar subsidy assistance.
         </p>
         <div class="flex flex-wrap gap-4 pt-1">
-          <a id="heroBtn" href="#hero-quote-form" class="bg-[#FBBF24] hover:bg-amber-500 text-[#061B4E] font-extrabold px-7 py-3.5 rounded-full shadow-lg transition inline-flex items-center gap-2">
-            Button 1 <span>↗</span>
+          <a id="heroBtn" href="#hero-quote-form" class="bg-[#FBBF24] hover:bg-amber-400 text-[#061B4E] font-extrabold px-7 py-3.5 rounded-full shadow-lg transition inline-flex items-center gap-2">
+            Get Free Quote <span>↗</span>
+          </a>
+          <a href="#savings-calculator" class="bg-white/15 backdrop-blur-md hover:bg-white hover:text-[#061B4E] border border-white/30 text-white font-bold px-7 py-3.5 rounded-full transition inline-flex items-center gap-2">
+            Calculate Savings <span>↓</span>
           </a>
         </div>
       </div>
-
-      <!-- Controls Directly on Background Below Text -->
-      <div class="pt-8 max-w-xs space-y-3">
-        <div class="flex items-center gap-4">
-          <button id="heroPrev" type="button" aria-label="Previous slide" class="w-9 h-9 rounded-full bg-white/15 hover:bg-[#FBBF24] hover:text-[#061B4E] text-white flex items-center justify-center font-bold transition">‹</button>
-          <div id="heroDots" class="flex items-center gap-2">
-            <button type="button" onclick="goHeroSlide(0)" aria-label="Slide 1" class="hero-dot w-6 h-2.5 rounded-full bg-[#FBBF24] transition-all"></button>
-            <button type="button" onclick="goHeroSlide(1)" aria-label="Slide 2" class="hero-dot w-2.5 h-2.5 rounded-full bg-white/35 transition-all"></button>
-            <button type="button" onclick="goHeroSlide(2)" aria-label="Slide 3" class="hero-dot w-2.5 h-2.5 rounded-full bg-white/35 transition-all"></button>
-          </div>
-          <button id="heroNext" type="button" aria-label="Next slide" class="w-9 h-9 rounded-full bg-white/15 hover:bg-[#FBBF24] hover:text-[#061B4E] text-white flex items-center justify-center font-bold transition">›</button>
-        </div>
-        <!-- Thin Progress Line Under Dots (transform-only, zero layout shift) -->
-        <div class="h-0.5 bg-white/20 w-full rounded-full overflow-hidden">
-          <div id="heroProgressBar" class="h-full bg-[#FBBF24] w-full origin-left scale-x-0"></div>
-        </div>
-      </div>
     </div>
+  </div>
 
-    <!-- Right (40%): Fixed Glass Quote Form (Second on mobile) -->
-    <div id="hero-quote-form" class="lg:col-span-5 bg-white/95 backdrop-blur-xl text-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl border border-white/40 order-2">
-      <div class="mb-5">
-        <span class="text-xs font-bold uppercase tracking-wider text-[#0B49B7] bg-blue-50 px-3 py-1 rounded-full">Free Consultation</span>
-        <h3 class="text-2xl font-extrabold text-[#061B4E] mt-2">Get Your Solar Quote</h3>
-        <p class="text-sm text-slate-500 mt-1">Talk to our solar engineers for a custom savings estimate.</p>
-      </div>
-      <form data-lead-form class="space-y-4">
-        <input type="hidden" name="source" value="Hero Free Consultation" />
-        <input type="text" name="name" placeholder="Your Full Name *" required class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D73F2] focus:shadow-[0_0_15px_rgba(29,115,242,0.25)] transition" />
-        <input type="email" name="email" placeholder="Email Address *" required class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D73F2] focus:shadow-[0_0_15px_rgba(29,115,242,0.25)] transition" />
-        <input type="tel" name="phone" placeholder="Phone Number *" required class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D73F2] focus:shadow-[0_0_15px_rgba(29,115,242,0.25)] transition" />
-        <input type="text" name="city" placeholder="City / Location *" required class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D73F2] focus:shadow-[0_0_15px_rgba(29,115,242,0.25)] transition" />
-        <div data-form-status class="hidden"></div>
-        <button type="submit" class="w-full bg-[#FBBF24] hover:bg-amber-500 text-[#061B4E] font-extrabold py-3.5 rounded-xl shadow-md hover:-translate-y-0.5 transition flex items-center justify-center gap-2">
-          Get My Free Quote <span>↗</span>
-        </button>
-      </form>
+  <!-- Bottom 3 Tabs (Home, Farm, Business) with Gold Progress Line -->
+  <div class="relative z-10 max-w-7xl w-full mx-auto px-4 pb-6">
+    <div class="grid grid-cols-3 gap-3 sm:gap-5 max-w-xl">
+      <button type="button" onclick="goHeroSlide(0)" class="hero-tab text-left group py-2">
+        <div class="text-xs sm:text-sm font-bold text-white transition">Home</div>
+        <div class="h-0.5 bg-white/25 w-full rounded-full overflow-hidden mt-2">
+          <div id="heroTabBar0" class="hero-tab-bar h-full bg-[#FBBF24] w-full origin-left scale-x-0"></div>
+        </div>
+      </button>
+      <button type="button" onclick="goHeroSlide(1)" class="hero-tab text-left group py-2">
+        <div class="text-xs sm:text-sm font-bold text-white/70 group-hover:text-white transition">Farm</div>
+        <div class="h-0.5 bg-white/25 w-full rounded-full overflow-hidden mt-2">
+          <div id="heroTabBar1" class="hero-tab-bar h-full bg-[#FBBF24] w-full origin-left scale-x-0"></div>
+        </div>
+      </button>
+      <button type="button" onclick="goHeroSlide(2)" class="hero-tab text-left group py-2">
+        <div class="text-xs sm:text-sm font-bold text-white/70 group-hover:text-white transition">Business</div>
+        <div class="h-0.5 bg-white/25 w-full rounded-full overflow-hidden mt-2">
+          <div id="heroTabBar2" class="hero-tab-bar h-full bg-[#FBBF24] w-full origin-left scale-x-0"></div>
+        </div>
+      </button>
     </div>
+  </div>
+</section>
+
+<!-- Slim Horizontal Quote Form Directly Below Hero -->
+<section id="hero-quote-form" class="bg-[#EEF5FF] py-6 border-b border-blue-100">
+  <div class="max-w-7xl mx-auto px-4">
+    <form data-lead-form class="bg-white rounded-2xl p-4 sm:p-5 shadow-lg border border-blue-100 grid grid-cols-1 md:grid-cols-5 gap-3 items-center">
+      <input type="hidden" name="source" value="Hero Free Consultation" />
+      <input type="text" name="name" placeholder="Your Name *" required class="border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D73F2]" />
+      <input type="email" name="email" placeholder="Email Address *" required class="border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D73F2]" />
+      <input type="tel" name="phone" placeholder="Phone Number *" required class="border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D73F2]" />
+      <input type="text" name="city" placeholder="City *" required class="border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D73F2]" />
+      <button type="submit" class="bg-[#FBBF24] hover:bg-amber-400 text-[#061B4E] font-extrabold py-3 px-5 rounded-xl shadow transition text-sm whitespace-nowrap">
+        Get My Free Quote ↗
+      </button>
+      <div data-form-status class="hidden md:col-span-5"></div>
+    </form>
   </div>
 </section>
 
 <script>
 const HERO_SLIDES = [
-  { badge: "Home Solar", heading: "Slide 1: Home Solar", text: "Short description for slide 1.", button: "Button 1" },
-  { badge: "Farm Solar", heading: "Slide 2: Farm Solar", text: "Short description for slide 2.", button: "Button 2" },
-  { badge: "Business Solar", heading: "Slide 3: Business Solar", text: "Short description for slide 3.", button: "Button 3" }
+  {
+    line1: "Power Your Home",
+    line2: "With Sunshine",
+    text: "Rooftop solar with PM Surya Ghar subsidy assistance.",
+    button: "Get Free Quote",
+    href: "#hero-quote-form"
+  },
+  {
+    line1: "Water Your Fields",
+    line2: "With the Sun",
+    text: "Solar pumps with PM Kusum Yojana assistance.",
+    button: "Explore Farm Solar",
+    href: "/service/pm-kusum-yojana/"
+  },
+  {
+    line1: "Lower Your Business",
+    line2: "Power Costs",
+    text: "Rooftop solar plants for factories and businesses.",
+    button: "Talk to Our Team",
+    href: "/contact/"
+  }
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
   const bgTrack = document.getElementById('heroBgTrack');
   const textArea = document.getElementById('heroTextArea');
-  const formBox = document.getElementById('hero-quote-form');
   const slideContent = document.getElementById('heroSlideContent');
-  const badge = document.getElementById('heroBadge');
   const heading = document.getElementById('heroHeading');
   const desc = document.getElementById('heroDesc');
   const btn = document.getElementById('heroBtn');
-  const progressBar = document.getElementById('heroProgressBar');
-  const prevBtn = document.getElementById('heroPrev');
-  const nextBtn = document.getElementById('heroNext');
-  const dots = document.querySelectorAll('.hero-dot');
+  const tabs = document.querySelectorAll('.hero-tab');
+  const tabBars = document.querySelectorAll('.hero-tab-bar');
   if (!bgTrack) return;
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -111,15 +131,22 @@ document.addEventListener('DOMContentLoaded', () => {
   let paused = false;
   let touchX = 0;
 
-  const resetProgress = () => {
-    if (!progressBar) return;
-    progressBar.style.transition = 'none';
-    progressBar.style.transform = 'scaleX(0)';
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        progressBar.style.transition = 'transform 3000ms linear';
-        progressBar.style.transform = 'scaleX(1)';
-      });
+  const updateTabs = (active) => {
+    tabs.forEach((t, i) => {
+      const label = t.querySelector('div');
+      if (label) label.className = i === active ? 'text-xs sm:text-sm font-bold text-[#FBBF24] transition' : 'text-xs sm:text-sm font-bold text-white/70 group-hover:text-white transition';
+    });
+    tabBars.forEach((bar, i) => {
+      bar.style.transition = 'none';
+      bar.style.transform = 'scaleX(0)';
+      if (i === active) {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            bar.style.transition = 'transform 3000ms linear';
+            bar.style.transform = 'scaleX(1)';
+          });
+        });
+      }
     });
   };
 
@@ -139,21 +166,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if (slideContent) {
       slideContent.style.opacity = '0';
       setTimeout(() => {
-        if (badge) badge.textContent = s.badge;
-        if (heading) heading.textContent = s.heading;
+        if (heading) heading.innerHTML = `${s.line1}<br /><span class="text-[#FBBF24]">${s.line2}</span>`;
         if (desc) desc.textContent = s.text;
-        if (btn) btn.innerHTML = `${s.button} <span>↗</span>`;
+        if (btn) {
+          btn.innerHTML = `${s.button} <span>↗</span>`;
+          btn.href = s.href;
+        }
         slideContent.style.opacity = '1';
       }, 150);
     }
 
-    dots.forEach((d, i) => {
-      d.className = i === active
-        ? 'hero-dot w-6 h-2.5 rounded-full bg-[#FBBF24] transition-all'
-        : 'hero-dot w-2.5 h-2.5 rounded-full bg-white/35 transition-all';
-    });
-
-    resetProgress();
+    updateTabs(active);
 
     if (!prefersReduced && idx === total) {
       setTimeout(() => {
@@ -164,13 +187,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  prevBtn?.addEventListener('click', () => goHeroSlide(idx <= 0 ? total - 1 : idx - 1));
-  nextBtn?.addEventListener('click', () => goHeroSlide(idx + 1));
-
   textArea?.addEventListener('mouseenter', () => { paused = true; });
   textArea?.addEventListener('mouseleave', () => { paused = false; });
-  formBox?.addEventListener('focusin', () => { paused = true; });
-  formBox?.addEventListener('focusout', () => { paused = false; });
 
   textArea?.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
   textArea?.addEventListener('touchend', (e) => {
@@ -178,7 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (Math.abs(diff) > 40) goHeroSlide(diff > 0 ? idx + 1 : (idx <= 0 ? total - 1 : idx - 1));
   }, { passive: true });
 
-  resetProgress();
+  updateTabs(0);
   setInterval(() => {
     if (!paused) goHeroSlide(idx + 1);
   }, 3000);
