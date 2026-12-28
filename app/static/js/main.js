@@ -221,4 +221,52 @@ document.addEventListener('DOMContentLoaded', () => {
       waBubble.classList.add('lg:flex');
     }, 8000);
   }
+
+  // Custom Gold Cursor (desktop/fine-pointer only, respects reduced motion)
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (canHover && !reducedMotion) {
+    const dot = document.createElement('div');
+    dot.id = 'psCursorDot';
+    const ring = document.createElement('div');
+    ring.id = 'psCursorRing';
+    document.body.appendChild(dot);
+    document.body.appendChild(ring);
+    document.body.classList.add('ps-custom-cursor');
+
+    let mx = -100, my = -100, rx = -100, ry = -100, scale = 1;
+    let visible = false;
+
+    document.addEventListener('mousemove', (e) => {
+      mx = e.clientX;
+      my = e.clientY;
+      if (!visible) {
+        visible = true;
+        dot.style.opacity = '1';
+        ring.style.opacity = '1';
+      }
+      const overInput = e.target.closest('input, textarea, select');
+      dot.style.opacity = overInput ? '0' : '1';
+      ring.style.opacity = overInput ? '0' : '1';
+      ring.classList.toggle('is-hover', Boolean(e.target.closest('a, button')));
+    });
+
+    document.addEventListener('mouseleave', () => {
+      visible = false;
+      dot.style.opacity = '0';
+      ring.style.opacity = '0';
+    });
+
+    document.addEventListener('mousedown', () => { scale = 0.82; });
+    document.addEventListener('mouseup', () => { scale = 1; });
+
+    const renderCursor = () => {
+      rx += (mx - rx) * 0.18;
+      ry += (my - ry) * 0.18;
+      dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) scale(${scale})`;
+      requestAnimationFrame(renderCursor);
+    };
+    requestAnimationFrame(renderCursor);
+  }
 });

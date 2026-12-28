@@ -90,6 +90,50 @@ body {
   transform: scale(1.04) rotateY(0deg);
 }
 
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.ps-custom-cursor,
+  body.ps-custom-cursor a,
+  body.ps-custom-cursor button {
+    cursor: none !important;
+  }
+  body.ps-custom-cursor input,
+  body.ps-custom-cursor textarea,
+  body.ps-custom-cursor select {
+    cursor: text !important;
+  }
+  #psCursorDot,
+  #psCursorRing {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 99999;
+    border-radius: 9999px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  #psCursorDot {
+    width: 8px;
+    height: 8px;
+    background: #EAB308;
+    margin: -4px 0 0 -4px;
+  }
+  #psCursorRing {
+    width: 68px;
+    height: 68px;
+    margin: -34px 0 0 -34px;
+    border: 1.5px solid #EAB308;
+    background: rgba(234, 179, 8, 0.08);
+    transition: width 0.2s ease, height 0.2s ease, margin 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+  }
+  #psCursorRing.is-hover {
+    width: 80px;
+    height: 80px;
+    margin: -40px 0 0 -40px;
+    background: rgba(234, 179, 8, 0.16);
+  }
+}
+
 .reveal-card {
   opacity: 0;
   transform: translateY(20px);
@@ -131,6 +175,50 @@ body {
 
 .logo-3d:hover {
   transform: scale(1.04) rotateY(0deg);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.ps-custom-cursor,
+  body.ps-custom-cursor a,
+  body.ps-custom-cursor button {
+    cursor: none !important;
+  }
+  body.ps-custom-cursor input,
+  body.ps-custom-cursor textarea,
+  body.ps-custom-cursor select {
+    cursor: text !important;
+  }
+  #psCursorDot,
+  #psCursorRing {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 99999;
+    border-radius: 9999px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  #psCursorDot {
+    width: 8px;
+    height: 8px;
+    background: #EAB308;
+    margin: -4px 0 0 -4px;
+  }
+  #psCursorRing {
+    width: 68px;
+    height: 68px;
+    margin: -34px 0 0 -34px;
+    border: 1.5px solid #EAB308;
+    background: rgba(234, 179, 8, 0.08);
+    transition: width 0.2s ease, height 0.2s ease, margin 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+  }
+  #psCursorRing.is-hover {
+    width: 80px;
+    height: 80px;
+    margin: -40px 0 0 -40px;
+    background: rgba(234, 179, 8, 0.16);
+  }
 }
 
 .reveal-card {
